@@ -1,5 +1,3 @@
-# xNetHack bugs
-
 Bugs that affect xNetHack (and possibly other variants) but not vanilla.
 
 [https://www.hardfought.org/xlogfiles/xnethack/paniclog]() (also eu.hardfought

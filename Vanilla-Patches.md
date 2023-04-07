@@ -1,5 +1,3 @@
-# Vanilla Patches
-
 This list is things I want to submit to vanilla as pull requests, not bugs but
 features or other enhancements.
 

@@ -1,5 +1,3 @@
-# Vanilla Bugs
-
 This list is of bugs that I have discovered in vanilla but have not yet
 submitted a bug report or pull request for, whether that's due to lack of time
 or because I want to fix it in a specific xNetHack-friendly way.
