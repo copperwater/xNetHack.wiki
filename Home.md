@@ -10,6 +10,26 @@ there are thousands of items in the "tentatively committed" bin, and that's
 probably overwhelming. The GitHub wiki feature allows the wiki files to be
 edited offline as their own separate repository, so it works well.
 
+## High-level roadmap
+
+The large scale effort for xNetHack 8.0 is the Gehennom overhaul. Currently,
+large-scale efforts aren't being planned beyond the next version, except for
+Quest overhauls. In loose planned order, these are:
+
+- ~~Archeologist~~ (completed in xNetHack 7.0)
+- ~~Valkyrie~~ (completed in xNetHack 7.1)
+- Monk
+- Barbarian
+- Ranger
+- Knight
+- Priest
+- Caveman
+- Wizard
+- Tourist
+- Healer
+- Samurai
+- Rogue
+
 ### Other links
 
 [xNetHack on NetHackWiki](https://nethackwiki.com/wiki/XNetHack)
