@@ -1186,3 +1186,4 @@ These should probably wait for the Ranger quest overhaul.
 - amateurhour suggestion to prevent or tune down mold growth on corpses in sokoban so that they don't block the way of you pushing boulders
 - hackem has pre-identified water for all roles, xnh should too (and also blank paper and spellbook probably)
 - hackem has implemented > or < on regular map autotraveling to destination (though this might still work better with 3.7 key queueing)
+- Add new sokoban levels from sokoban.des in Fourk and EvilHack
