@@ -23,3 +23,4 @@ and au) should be perennially checked for impossibles.
 - Magicbane alternately hits ghosts when it gets a special effect and doesn't when it doesn't
 - Demon lords' wielding message appears before the actual appearance message (e.g. when gated in)
 - stealth check introduced in d1497be9b0 has ternary backwards, it should be 5 if Stealth and 10 otherwise
+- **[Possibly blocked until wish parser fixes happen]** Object lookup for some gems is weird ("jet stone" returns nothing, "jet" returns lookup)

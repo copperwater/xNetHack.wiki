@@ -98,6 +98,7 @@ ARTIFACT by default.
 - #2095: Artifact unaligned shuriken *The Silver Star*: deals +d8 damage to all targets. Like Mjollnir, it returns to the player's inventory after being thrown, but doesn't have any chance of hitting the player. Since there is only one of it, it cannot be multishot. This could be a good first sacrifice gift for Monks, but possibly not.
 - #2108: New artifact *Gungnir*, an unaligned spear (spear of Odin from Norse mythology). Confers nothing, but has +20 to hit (or whatever is necessary to make a hit basically guaranteed) and +d8 damage. Note that SpliceHack implements Gungnir, but not as described here. A cool addition could be to adjust the base type of spear to match the player's race (gnomes get a regular spear).
 - #2109: Convert the Master Key of Thievery's base item type to a lockpick. Because flavor-wise, giving Rogues a key means they never have to pick locks again. Big question: should it be renamed?
+- #832: Clubs may stun monsters that they hit. Perhaps the chance increases with skill, such as 0% unskilled, 10% basic, 20% skilled, 40% expert.
 - #2118: New artifact *The Silver Shoes*, silver low boots that levelport you when invoked. They are the shoes worn by Dorothy in The Wonderful Wizard of Oz.
 - #2125: New artifact *The Mirror of Venus*, a mirror that confers slotless reflection. If you are female, you can invoke it to charm monsters; otherwise, invoking it will only pacify monsters. Will only be gifted to a female character. (Male counterpart artifact is the Spear of Mars, #2756).
   - Slotless reflection is uh... a pretty big deal. This would be a top-tier artifact, not a minor one. Perhaps it unreliably confers reflection, like a wielded mirror (50%) except you don't need to wield it; that makes it much less attractive.
@@ -111,6 +112,11 @@ ARTIFACT by default.
 - Restore Mitre of Holiness as an artifact; there's nothing wrong with it, but it should be downgraded from QA power level, and should be the guaranteed first sac gift for Priests
   - #4312: Wearing the Mitre of Holiness removes the spellcasting penalty from wearing a shield.
   - Plus, acts as a fiqhack divine antenna
+  - Or, invoking it gives temporary intrinsic Pw regen boost, which doesn't add
+    up to as much as the former single boost of energy
+- **[Blocked by a deterministic HP system]]** Scalpel that turns potions into healing (healer first sacrifice gift) (SAVEBREAK: NEW ARTIFACT)
+  - This has huge potential for alchemy abuse. Either a limitation on the healing-alchemy system must come first (deterministic HP?) or there must be some additional limitation to this artifact.
+- #3432: Minor artifact ring of regeneration whose main ability is not making you hunger any faster than normal while wearing it.
 
 ### Longbow of Diana buffs
 
@@ -1054,7 +1060,6 @@ These should probably wait for the Ranger quest overhaul.
 - #3420: Engraving with a wand of probing should produce the same "You probe beneath the floor" effect that you get when zapping probing at the floor, and should likewise automatically identify the wand.
 - #1298: Give a YAFM if you would "sink like a rock" while currently turning to stone, or polymorphed into a stone monster (gargoyles, earth elemental, stone golem). if petrifying: "You sink like a rock, because you are becoming one." if a stone monster: "You sink like a rock, because you are one."
 - #3430: Bump the weight of towels up to 5; they have a lot more cloth than a blindfold and should not weigh the same as one.
-- #3432: Minor artifact ring of regeneration whose main ability is not making you hunger any faster than normal while wearing it.
 - #3433: Candy bars should be colored something besides brown, since there are already so many brown comestibles. The wrapper color could be anything really, but blue or bright blue might be a good choice since there is currently no food with that color.
 - #3435: Hitting a statue trap with cancellation removes the trap, so that it is just a regular statue.
 - #3437: When you throw a gem at a unicorn, it may vanish entirely, like a nurse does, instead of teleporting somewhere else on the level. This makes it unreliable to farm luck from them indefinitely and still have them around to kill later to get the horn and all the gems back. The chance of vanishing could even be based on the number of gems it is already carrying, so that it won't or is unlikely to vanish after throwing it a couple of gems but gets more likely after giving it lots of gems.
@@ -1187,3 +1192,28 @@ These should probably wait for the Ranger quest overhaul.
 - hackem has pre-identified water for all roles, xnh should too (and also blank paper and spellbook probably)
 - hackem has implemented > or < on regular map autotraveling to destination (though this might still work better with 3.7 key queueing)
 - Add new sokoban levels from sokoban.des in Fourk and EvilHack
+- unnethack make shks yellow
+- #2386: Remove the ability to wish for general items such as "scroll" or "ring", since more often than not these only get used when someone typoes "scroll of identigy" - people almost always *want* to wish for specific items. Fold into wish parser rewrite; ideally you can still wish for literally "scroll" to get a random scroll, but "scroll of typo" should not resolve to anything
+- **[Blocked by monster ally buffing]** #1806: Assuming monster casting has been expanded somehow to include ally buffing: an orc shaman can generate with a group of other orcs.
+- **[Blocked by decent player monster ai, also by the ability for monsters to exist as temporary summons]** #1868: Another type of magical horn, a "horn of heroes", that when improvised on creates powerful allied monsters (dead heroes?). Ideally the summons would be temporary. (SAVEBREAK, NEW TILE)
+- **[Blocked by some sort of alignment overhaul]** fourk tell player that "your conscience feels a little better" when improving alignment but still below starting value
+  - in the absence of an alignment overhaul, this would be spammy, and happen at the wrong moment (killing monsters).
+- **[Blocked by adding more randomized ring appearances]** fourk allow reading rings (2d2f661)
+- **[Blocked by a deterministic HP system]]** #2503: Track your maximum reached HP and Pw (or maximum "external sources" HP and Pw if using a system where it mainly depends on a stat and XL) and allow restore ability to also fix these.
+- **[Blocked on "monsters you have seen" patch]** #2558 tou and arc also get xp from photographing monsters
+- **[Blocked on "monsters you have seen" patch]** #1008: You have a lower chance of genociding monsters, wishing for items, and identifying canned food if you have never seen the monster or item in question.
+- **[Blocked by adding more artifacts]** remove Orcrist (particularly requires more chaotic artifacts)
+- **[Blocked by Astral amulet-theft mechanics]** amulet thefts (NOT by the Wizard) only remove the amulet from your neck if you are wearing it; keeping it in your invent
+- **[Blocked by Astral amulet-theft mechanics]** #1804: Assuming an implementation in which player monsters can steal the Amulet of Yendor from you: they may instead steal an imitation amulet you are carrying in main inventory. Up for debate whether they should have, say, a fixed 50% chance of stealing the real Amulet regardless of how many fakes you are carrying, or whether they should pick one of your apparent Amulets at random, which would give an advantage to carting around more fakes.
+- **[Blocked by unification of hp-gain code]** staff of A boosts healing from any source when wielded
+- #2693: Sometimes, eating a quantum mechanic corpse and causing your velocity to become uncertain can give you temporary very fast speed instead of toggling intrinsic speed.
+- **[Blocked by temporary summoned monsters]** #2835: Monsters pulled out of a bag of tricks are tame whether the bag is blessed or uncursed, and hostile only if it is cursed; however, all monsters created by it are temporary and disappear after several hundred turns.
+- #2658: Spell that lets you do a random uncontrolled short-range teleportation, in order to escape from a tricky situation. Actually, it might not be a bad idea to turn the spell of teleport away into this, with a reduced level (3 or 4), and make it unable to shoot a teleportation beam. (SAVEBREAK: NEW OBJECT only if this adds it as a new spell)
+- **[Blocked by monster AI overhauls OR time-limit pets]** #3991: Charm monster is generally considered too powerful and too low-level, and should probably be nerfed. Ideas follow in the actual YANI
+- **[Blocked by monsters becoming able to do AoE attacks]** #3453: Archons' light radius should be a passive aura area-of-effect attack that causes strong light effects: potentially blinding normal monsters, hurting gremlins and undead, petrifying trolls, and so on. Needs a fair bit of work to build out support for aoe attacks
+- **[Blocked by monster AI improvements and tracking on-ceiling monsters]** #3394: Piercers can actively perform their falling attack from an adjacent space, rather than passively waiting for the player to step onto their space. After falling, they can only make a weak claw attack against the player, and instead of engaging will try to pathfind to a wall. Once they get adjacent to a wall, they return to the ceiling and become able to use their falling attack again. A further change to make them more interesting than just discovering them and hitting them would be to make them too high to hit in melee while on the ceiling, unless the player is in a Huge form or larger.
+- jammed drawbridge sets a flag (should be possible now that rm.flags is 6 bits) that makes it unlikely to open/close again (without maintenance? without items/monsters on the two squares? without magical opening/closing fixing the mechanism?)
+- **[Blocked by ward system]** if ward system is implemented, perhaps reading scrolls should occasionally teach you a ward on the scroll - incentivize reading scrolls earlier
+- **[Blocked by system that tracks monsters encountered]** #3072: With polymorph control, you can only polymorph into creatures that you have seen before in the game. You can still opt to not choose something to turn into, which could still give you a random form.
+- **[Blocked by timing out monsters]** #2833: Artifact figurine, the gimmick of which is that it will always turn into a pet if not cursed, and the monster it turns into will fight anything without fear and maybe also has some extra buffs. When it dies, it reverts to the figurine, which immediately has its artifact cooldown set and can't be applied again before the cooldown ends. (SAVEBREAK)
+  - The inspiration for this idea was the Guenhwyvar panther figurine from the Legend of Drizzt, so possibly this artifact could just be named Guenhwyvar and be a figurine of a panther, which already exists in NetHack.

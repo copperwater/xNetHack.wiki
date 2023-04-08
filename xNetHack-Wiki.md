@@ -13,8 +13,27 @@ edited offline as their own separate repository, so it works well.
 ## High-level roadmap
 
 The large scale effort for xNetHack 8.0 is the Gehennom overhaul. Currently,
-large-scale efforts aren't being planned beyond the next version, except for
-Quest overhauls. In loose planned order, these are:
+large-scale efforts aren't being planned beyond the next version.
+
+Candidates that have been discussed in the past include:
+
+- Monster AI overhaul: not the sort of total-symmetry thing fiqhack tries to do
+  necessarily, more extending the internals to support more interesting
+  behavior.
+  - mstrategy needs a deep look at in particular. I think the core strategy would be better off as an enum rather than a single bit.
+  - This will probably need to disentangle the famous spaghetti code of the monster move loop. (See what AntiGulp has done with this.)
+  - One important behavior to add is the concept of monsters having an aversion to things, in particular certain other types of monsters they are "afraid" of. A monster should prioritize aversion most highly.
+- Merging player and monster spellcasting so that players and monsters use the
+  same global list of spells, which have the same effects whether it's a player
+  or monster casting it. [Notes for this here](./player-monster-spellcasting-merge-notes).
+- Addition of a Bard role, which will run with the idea of entering the dungeon
+  with a few NPC player monsters that do the fighting for you.
+- Addition of a Druid role (though evilhack will probably get here first)
+
+### Quest overhauls
+
+I am trying to do one of these per release. In loose planned order, the Quest
+overhauls are:
 
 - ~~Archeologist~~ (completed in xNetHack 7.0)
 - ~~Valkyrie~~ (completed in xNetHack 7.1)
@@ -30,7 +49,7 @@ Quest overhauls. In loose planned order, these are:
 - Samurai
 - Rogue
 
-### Other links
+## Other links
 
 [xNetHack on NetHackWiki](https://nethackwiki.com/wiki/XNetHack)
 
