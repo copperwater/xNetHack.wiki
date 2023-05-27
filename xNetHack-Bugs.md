@@ -9,11 +9,10 @@ and au) should be perennially checked for impossibles.
 - Convert g.m_using to a struct monst (the one using) and use it to fix the "BUG:" in zap_over_floor by properly blaming the monster responsible. (SAVEBREAK? is m_using saved? I don't think so...)
 - Schliemann (and other non-see-invis nemeses?) don't do anything when the player approaches them when invisible. Not a bug - present in vanilla for quest nemeses that don't see invisible - but should probably correct this somehow.
 - bb90455822 broke seeing object materials from a distance, but this isn't necessarily a bug (PR 82 should fix this too)
-- minetown generated a door that was closed for inventory but was unlocked https://i.imgur.com/JFSe9bA.png
 - stealing monsters shouldn't steal items made of hated materials - however, you don't want a bunch of artifacts to be immune to nymphs
 - fix engraving glyphs, door glyphs, add glyphs for object/material combos so that taken out-of-sight objects don't revert in color? PR #82 is supposed to fix this
 - cannot type-name one kind of harp
-  - greg88 idea (new appearances pad) is supposed to fix this
+  - greg88 idea (new appearances etherpad) is supposed to fix this
 - wumpus should not be able to traverse ceiling on outdoors levels
 - it should be possible to wish for e.g. "normal gloves" since there is no way to specify them
 - double doors with random state on quest levels (e.g. Mon-strt) can have one be iron and one not which is weird.

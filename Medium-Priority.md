@@ -27,6 +27,19 @@ New themed room ideas go here.
 - Room with a number of gems scattered around (random gems, probably mostly glass)
 - secret compartment room with a secret door leading into a room with some treasure (this may need to wait on something that prevents the smaller room from being joined, but perhaps it can be done by making it nonjoined)
 - Red Room (also other colors): room filled (not TOTALLY filled) with red colored things like dwarves, red spellbook, lava, etc
+- Large cavern room: start with a large blob and then repeatedly pick points around the edges to make into walls
+- gehennom special rooms implementation: (after implementing these, retire the
+  gehennom special room code)
+  - NOT demon den, putting a bunch of demons in the regular dungeon is wrong
+  - Submerged: on lower floors only, this can also be a themeroom fill rather
+    than its own room, probably decrease or remove the chance of a magic lamp
+  - abattoir: maybe, maybe not, would sort of have to keep the abattoir special
+    room type and its nausea
+  - statuary: should be easy enough to port directly
+  - seminary: do not port
+  - lava room: do not port
+- room with crenellated walls
+- room that isn't completely crenellated but has a couple 1- or 2-deep niches
 
 ### Gain Energy Buffs
 
@@ -220,6 +233,13 @@ These should probably wait for the Ranger quest overhaul.
 
 ## Other ideas
 
+- #3018: Add more sources of nausea, particularly in the late game, because it's an underutilized debuff that only really is relevant early. Proposed sources:
+  - Certain types of demons (hezrou) or the presence of certain demon lords such as Baalzebub or Juiblex.
+  - When you are hit with a disease attack but for some reason don't get deathly sick, or are already deathly sick.
+  - Stepping over a rotting corpse.
+  - Some smallish chance every turn you are in a cockatrice nest.
+  - Most of these increased sources of nausea should be subjected to some sort of (low-chance) Constitution saving throw so that characters with better Constitution have an advantage.
+- remove secret passage closets
 - give the master of thieves an intelligent stealing attack
   - this attack (plus maybe a similar attack added to rogue player monsters and even rogue players) can't steal worn gear.
 - make a proper g.seed variable and init it in newgame() with extra entropy, use it in deterministic funcs, etc. (SAVEBREAK: GLOBAL STATE)
