@@ -210,3 +210,10 @@ bumped into a higher priority list.
 - #3874: Conceptually separate breath weapons from rays, making them not trivially reflectable. Make it possible to suffer reduced effects from a breath weapon, with the size of a worn shield a factor in that reduction.
 - game needs more dangerous sources of acid
 - **[Blocked by monster AI improvements]** #2827: Remove covetous warping entirely. However, a change like this would need to take into account that it makes the vast majority of boss fights a lot easier and more boring in that they would tend to consist just of the hero and boss standing next to each other hitting each other until the boss dies, so it would need to come with some improvements to boss fights, such as more interesting tactical AI where they will disengage momentarily and multiple forms (i.e. you "kill" it and then it becomes stronger before finally being defeated).
+- #3018: Add more sources of nausea, particularly in the late game, because it's an underutilized debuff that only really is relevant early. Proposed sources:
+  - Certain types of demons or the presence of certain demon lords such as Baalzebub or Juiblex.
+  - When you are hit with a disease attack but for some reason don't get deathly sick, or are already deathly sick.
+  - Stepping over a rotting corpse.
+  - Hezrou.
+  - Some smallish chance every turn you are in a cockatrice nest.
+  - Most of these increased sources of nausea should be subjected to some sort of (low-chance) Constitution saving throw so that characters with better Constitution have an advantage.
