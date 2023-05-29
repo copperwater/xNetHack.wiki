@@ -12,40 +12,19 @@ picked up into a new version than ideas near the bottom.
 New themed room ideas go here.
 - Dragon hoard #3483 (individual dragon's?)
 - #2167: Special "cell" room. Only valid if one end of the room has no doors. It generates a line of iron bars across this end of the room, with a locked (iron if possible) door somewhere in the line. Independently, it may contain: a prisoner, a sink, a bed (if those exist), and 1-2 chests with random contents.
-- There is already a prison room, but this one is fine too if the joinability problem is solved.
-- Minesweeper: mines in certain places, "X" burnt over them, numbers burnt on adjacent squares, no engraving for 0s
+  - There is already a prison room, but this one is fine too if the joinability problem is solved.
 - Something that generates multiple rooms somehow?
-- wizard's tower (not that Wizard) containing a full moat with a smaller undiggable structure inside with a scroll and 2 spellbooks
-- The Casque of Amontillado - room with a walled off closet (actually walled off, not just floating in stone like regular closets) with the engraving "Amontillado!", a human corpse, and a potion of booze.
-- Triple Rhombus V2 - three rhombuses in a horizontal line and interconnected.
-- Spikes / Pennants - line of room squares with three up or downward pointing triangles from it
+- wizard's tower (not that Wizard, doesn't have to look like his traditional tower) containing a full moat with a smaller undiggable structure inside with a scroll and 2 spellbooks
 - Chasm - filled with open air (one pool-style, one vertical crack-style, only on high difficulty. there could also be one with a 3x3 magic platform surrounded by a 2-wide ring of air surrounded by normal floor, or possibly no floor)
-- Monster sauna - a few towels and steam vortices (may or may not contain other monsters). No lava. If possible, force any doors to be closed.
-- Wizard's Study - disconnected room that contains several books and a few scrolls and a teleportation trap
-- Ring - small circle center with a 1-wide ring around the outside (try to keep circular rather than angular), type=themed
 - Square room similar to "crossed X of water" but with fixed dimensions and a fountain in the center
-- Room with a number of gems scattered around (random gems, probably mostly glass)
-- secret compartment room with a secret door leading into a room with some treasure (this may need to wait on something that prevents the smaller room from being joined, but perhaps it can be done by making it nonjoined)
-- Red Room (also other colors): room filled (not TOTALLY filled) with red colored things like dwarves, red spellbook, lava, etc
 - Large cavern room: start with a large blob and then repeatedly pick points around the edges to make into walls
 - gehennom special rooms implementation: (after implementing these, retire the
   gehennom special room code)
-  - NOT demon den, putting a bunch of demons in the regular dungeon is wrong
-  - Submerged: on lower floors only, this can also be a themeroom fill rather
-    than its own room, probably decrease or remove the chance of a magic lamp
   - abattoir: maybe, maybe not, would sort of have to keep the abattoir special
     room type and its nausea
-  - statuary: should be easy enough to port directly
-  - seminary: do not port
-  - lava room: do not port
 - room with crenellated walls
 - room that isn't completely crenellated but has a couple 1- or 2-deep niches
-
-### Gain Energy Buffs
-
-- fourk potion of gain energy tweaks (1769124)
-- #2685: The potion of gain energy has a minimum substantial percentage, like 25%, of your Pw pool that it will refill. Like healing potions, it will only increase your maximum Pw if you would have gone over your maximum.
-- #1967: Buff the potion of gain energy so that it refills around 100 points of Pw.
+- stolen from unnethack: pacman room
 
 ### The Great Restore Ability Potion Buffs Patch
 - #1771: Cancelled monsters can quaff potions of restore ability or gain energy to uncancel themselves.
@@ -56,18 +35,6 @@ New themed room ideas go here.
 - #2600: Dipping a spellbook in a potion of restore ability will restore all of its read charges.
 - #2645: If you are only getting one attribute restored from a potion of restore ability, it selects the one that is the most points below its former maximum, rather than picking randomly. Or else you just get to pick the stat you are restoring.
 - #3044: Make the potion of restore ability alchemizable somehow. Possibly with something non-straightforward but making use of junk potions, like healing + sickness. randomized recipe between healing+sleeping, healing+hallu, healing+conf?
-
-### Buffing martial arts
-- evilhack GM martial arts gives second hand attack (fce780e) (will be awful to implement with ring sear damage)
-- #1512: Remove the special damage bonus skill tables for bare-handed and martial arts combat. In place of them, scale up the die size based on skill: bare hands damage is a d2 at unskilled, a d3 at basic, etc. and martial arts doubles this die size, for a d4 at unskilled, a d6 at basic, and so on up to a d14 at grand master. Note that this still gives pretty poor damage output. Possibly it should be 2 dice being rolled (with the die size changing as described here).
-- fourk martial arts damage bonus: d(4) becomes (d(4 + skill\*2) + skill) (a9e01e1)
-  - basic (no one gets unskilled): d8+2 (+3), skilled: d10+3 (+4), expert: d12+4 (+6), master: d14+5 (+7), grand master: d16+6 (+9) (+ values are from 100% skill bonus)
-  - compare: valk wielding +5 excalibur gets d10 + d10 + 5. yeah this seems way too high. needs adjusting.
-- #1614: If you have at least Basic in martial arts, you cannot injure your leg by kicking.
-- #2410: At some skill level (Skilled or Expert or maybe even Master) martial arts gives you two attacks.
-- #2466: If you aren't wearing armor or a shield and have high martial arts/bare hands skill, you get an AC bonus (probably a higher one for martial arts). The bonus should probably scale up with higher skill, and should be generally higher for martial arts users than bare hands users. (EvilHack has this.)
-- skilled martial arts users can disarm enemies, perhaps on (a subset of) critical hits
-- #2411: If your legs are unwounded and free, Skilled or better martial arts has a chance of dealing a kick instead of a punch. This has a small to-hit penalty but has better damage. If you want to always punch, you can either attack with F or set an option which prevents you from kicking. (Also, cockatrice handling; should never kick a petrifier if not wearing boots.)
 
 ### Training speed consolidation
 - implement system where different weapon skills take different amounts of training to level up (e.g. club levels up really fast and maybe even takes fewer slots, whereas longsword trains slowly)
@@ -100,7 +67,7 @@ ARTIFACT by default.
 - #1457: Artifact *Shade Cloak*: cloth cloak that is always tattered (has 1 level of unfixable erosion), confers (not-very-fast) speed and drain resistance. Invoke effect is temporary phasing and the incorporeality of a shade (this may be tricky). Chaotic aligned.
 - #1531: Artifact unaligned touchstone called *Grinder*: rubbing it on or applying it to an object repairs one level of rust or corrosion but may (20%) decrease enchantment by 1 (which can go negative). Invoking it cancels a single object.
 - #3542: Because Vorpal Blade delivering random, unpredictable instadeath is not fun to be on the receiving end of, replace it (or just replace its instadeath effect) with a "chaos blade" that has a bunch of random unpredictable effects, including some that may backfire on the user. Such a new artifact would almost certainly be chaotic rather than neutral.
-- #3721: "The Amulet of Vitality", an amulet of drain resistance that provides poison resistance and hungerless regeneration when worn and also increases your HP maximum by 20%. Note: this could be implemented in a game that doesn't have the amulet of drain resistance by instead making its base item the amulet versus poison and giving it drain resistance when worn.
+- #3721: "The Amulet of Vitality", an amulet of drain resistance that provides poison resistance and hungerless regeneration when worn and also increases your HP maximum by 20% (this bit would be blocked by a deterministic HP system, because then the HP maximum has to go back down by 20% when you remove it). Note: this could be implemented in a game that doesn't have the amulet of drain resistance by instead making its base item the amulet versus poison and giving it drain resistance when worn.
 - #3745: Artifact flint stone named Curse Eater: every time you are hit with a curse items effect, the gray stone absorbs the curse instead and loses one level of beatitude. If it absorbs a curse while already cursed, it crumbles. Carrying multiple stones will make a curse items effect hit only one of the stones, chosen randomly.
 - #3783: _Amulet of Storms_, an artifact amulet of flying that additionally grants shock resistance when worn, and allows you to pacify true v monsters (i.e. not alternative forms of other monsters that happen to be turned into a vortex as a defined alternative form, such as vampires and the Wizard of Yendor, but counting shapechangers such as chameleons) when chatting to them.
 - #3808: An unaligned artifact amulet versus poison which also raises Constitution to 25 when worn.
@@ -246,7 +213,6 @@ These should probably wait for the Ranger quest overhaul.
 - adjust bones so that portal levels are fine (delete the portal; can_make_bones)
 - one bit from arc quest redesign that didn't make it into final product: guardians joke about pots of obj detect
 - Make hitting monsters with a c corpse a delayed instadeath. (Likely SAVEBREAK: STRUCT MONST as there probably isn't currently anything in the monst struct that could track a delayed stoning timer.)
-- luxidream says using a crystal ball is nigh impossible on planes with all the interruptions
 - evilhack/qt pets count intrinsic-granting corpses as treats so you can get them to eat them even when not hungry
 - L's Holiness patch (complicated; disassociate holy = lawful and unholy = chaotic; water becomes a decent weapon against the opposite holiness enemies; various other minor changes)
     - http://l.j-factor.com/nethack/holy.diff
@@ -270,19 +236,11 @@ These should probably wait for the Ranger quest overhaul.
     - stick mostly with buffing defense; I don't really think she needs a bow and arrows.
     - This isn't in this commit, but it would be nice if she could target any external blinding item you have, making intrinsic blindness the "safer" option.
 - consider toning down iron-to-silver prob from 5/100 to maybe 1 or 2
-- Implement lithivoring (for now, only for rock moles).
-  - you can eat rocks as a lithivorous monster, and valuable gems taste delicious, also flintstone YAFM
-  - #933: Lithivorous monsters can gain intrinsic speed by eating a dilithium crystal.
-  - Potentially pull in or wait on parts of the monster stomach contents consolidation
-- Make it so that writing a type-named scroll takes precedence over unknown-writing the actual scroll, if there is overlap. See vanilla issue #439.
 - evilhack wand of cancellation on monster message (3e694aa)
 - fourk ammo buff (bf4ea94c)
     - maybe fold into other weapon damage alterations?
 - fourk starting gear for various roles (250a212, cdb66fa, f695929, 48819fc, d0d1157, 6ee563f, a45ee4f, 70017da, 9c24107, 2be3963, df8b577, c5764c9)
 - fourk gehennom rodney/other monster inventory boosts (7bd3fe9)
-- fourk 3 new orcus towns (see gehennom.des)
-- fourk alternate asmodeus and baalzebub levels (see gehennom.des)
-    - note that jonadab doesn't particularly like the third asmo variant
 - fourk nymph blinkaway (3a8d840, 10389a5)
   - the logic for selecting a LOS blink destination is a little convoluted. idea:
       - wood nymphs teleport only when stealing, and *usually* teleport within LOS, by trying random coordinates 20 times
@@ -316,7 +274,6 @@ These should probably wait for the Ranger quest overhaul.
   - don't want to make +3 stuff super common or reduce the pool of usable weapons by making 1/8 more of them cursed. 25% is probably too high. Maybe 10%.
   - This should use rne(3), not the usual rne(2) - should be harder to generate higher enchantment
   - blessings and curses should be equal, and not a definite indicator of positive/negative enchantment. It's more interesting if a cursed +2 or blessed -1 weapon can generate.
-- fourk YANI lenses grant searching
 - fourk auto-id all involved items when dipping amethyst into booze
   - also maybe add messages to justify those identifications
 - splicehack art rooms (implement as themed rooms)
@@ -356,7 +313,6 @@ These should probably wait for the Ranger quest overhaul.
   - then bronze golem (SAVEBREAK)? if this does get implemented, Umbire's idea (encyclopedia describes Tik-Tok in Ozma of Oz)
 - unnethack additional AC point for racial armor (80f04)
   - maybe instead penalize wrong-race armor, with a message "This armor doesn't fit very well" or something
-- livelog targets: blew up boh, stole from a shop
 - unnethack cancellation vs magical traps (484f3, 6689b)
 - unnethack remove quest turn limit (6c2411)
   - rather than dropping threshold to 3, make the minimum either 20, or "at current max"
@@ -385,7 +341,6 @@ These should probably wait for the Ranger quest overhaul.
 - unnethack harassment quake (c9daf)
   - it should always create a chasm under the player (terrain permitting) because otherwise it's just rather annoying.
 - unnethack make tame monsters' engulf attacks work to prevent exploit (4300e)
-- unnethack replace "Do not pass go. Do not collect 200 zorkmids" with "Don't do drugs, kids." if hallu
 - unnethack/dynahack/fiqhack centralize auto id message "It must be a X" (un 24cbc), also auto id whistles
 - display held status on botl (bilious 99 inspiration but probably has to be entirely rewritten for 3.7)
 - kicking a tree may summon a wood nymph instead of bees (variation of Malcolm Ryan patch)
@@ -628,15 +583,6 @@ These should probably wait for the Ranger quest overhaul.
 - #1121: Eating a disenchanter corpse sets Pw to 0.
 - wand recharging by rubbing two wands of the same type together. lossy, in that 1 less than the total number of charges gets transferred. increments recharge counter and may explode from that; charging past normal generation amount also likely to cause explosion
 - place statues in throne rooms (maybe in the line of unoccupied spaces)
-- #1156: The game opening text for certain roles is changed from "It is written in the Book of [deity]:"
-  - Caveman: "It is painted in the Sacred Caves of [deity]"
-  - Valkyrie: "It is sung in the Sagas of [deity]"
-  - Wizard: "It is inscribed in the Tomes of [deity]"
-  - Barbarian: "It is carved on the Stone Tablets of [deity]"
-  - Archeologist: "It is written in the ancient Scrolls of [deity]"
-  - Priest: "It is taught in the Temple of [deity]"
-  - Monk: "It is chanted in the Rites of [deity]"
-  - will require a bit of lua finagling to make work, because normally this is just a constant com_pager call. maybe it can be a function
 - #1204: Wearing armor made of gold increases your Charisma by 1 or 2 for each piece worn (possibly even bypassing racial maximums).
   - this could be tough to do
 - #1211: Give a different message for when you injure your legs by kicking. Possibly as subtle as "Ouch! That really hurts!", but could be more explicit like "Ouch! You injured your leg!"

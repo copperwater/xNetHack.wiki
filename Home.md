@@ -4,16 +4,17 @@ continuum stretching from "committed and actively being developed" to
 "rejected" and serve as the project's roadmap.
 
 Why use text files instead of a GitHub project or other kanban board or project
-management system? Because xNetHack feature development is still largely a solo
-effort, so many of the upsides of project management tools are irrelevant. Also,
-there are thousands of items in the "tentatively committed" bin, and that's
-probably overwhelming. The GitHub wiki feature allows the wiki files to be
-edited offline as their own separate repository, so it works well.
+management system? Mainly because there are thousands of items in the
+"tentatively committed" bin, and that's probably overwhelming. The GitHub wiki
+feature also allows the wiki files to be edited offline as their own separate
+repository, so it works well.
 
 ## High-level roadmap
 
-The large scale effort for xNetHack 8.0 is the Gehennom overhaul. Currently,
-large-scale efforts aren't being planned beyond the next version.
+No large scale effort is planned for xNetHack 9.0, which will complete the Monk
+quest overhaul and also include changes to make the game more fun for Monks.
+
+Currently, large-scale efforts aren't being planned beyond the next version.
 
 Candidates that have been discussed in the past include:
 

@@ -200,3 +200,6 @@
 - #2666: You cannot levelport down past a demon lord's lair level until the demon lord is killed, appeased with a bribe, or otherwise gotten rid of. Attempts to levelport past it will just land you on their lair level instead. However, you can still go below the level by way of the stairs, a hole, or a trapdoor in the lair.
   - Gehennom overhaul removes demon lord lairs from the main branch (and will
     remove all levelporting in Gehennom) so this is obsolete.
+- #1967: Buff the potion of gain energy so that it refills around 100 points of Pw.
+  - discarded in favor of other gain energy buffs
+
