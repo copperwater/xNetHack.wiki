@@ -15,6 +15,7 @@ don't really belong in xNetHack.
 - Grunt's Engulfing Suffocation Attack (but make sure to fix tele bug!)
     - Implemented once and then reverted for the time being.
     - luxidream points out that if water elementals get this they can drag the player to their doom on the Plane of Water, forcing you to wear MB.
+      - ais523 suggests that water E cannot leave bubbles while you're engulfed, and automatically unengulf if they would leave the bubble
     - When this is revisited, consider changing the system not to require an active suffocation attack: instead make the engulf deal no damage, and you become strangled simply by being inside certain types of enemy
     - Revisiting with an eye towards reintroducing water E suffocation attack (not necessarily gelcubes): that's what makes the plane of water dangerous, yo
 - Ring of clairvoyance patch (bilious 346) (SAVEBREAK)
