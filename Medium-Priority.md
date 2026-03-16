@@ -213,9 +213,6 @@ These should probably wait for the Ranger quest overhaul.
 - adjust bones so that portal levels are fine (delete the portal; can_make_bones)
 - one bit from arc quest redesign that didn't make it into final product: guardians joke about pots of obj detect
 - Make hitting monsters with a c corpse a delayed instadeath. (Likely SAVEBREAK: STRUCT MONST as there probably isn't currently anything in the monst struct that could track a delayed stoning timer.)
-- evilhack/qt pets count intrinsic-granting corpses as treats so you can get them to eat them even when not hungry
-- L's Holiness patch (complicated; disassociate holy = lawful and unholy = chaotic; water becomes a decent weapon against the opposite holiness enemies; various other minor changes)
-    - http://l.j-factor.com/nethack/holy.diff
 - splicehack encyclopedia item (1ea7680) (SAVEBREAK: NEW OBJECT)
     - piggyback on and change definition of
 - evilhack Str damage bonus tweak and bimanual (50ccfea, 5524d1e)

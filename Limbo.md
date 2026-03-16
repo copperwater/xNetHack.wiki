@@ -7,6 +7,8 @@ context of whether it's appropriate for the variant. Thus, there are a number of
 ideas here which would be fine in a kitchen-sink variant or even vanilla, but
 don't really belong in xNetHack.
 
+- L's Holiness patch (complicated; disassociate holy = lawful and unholy = chaotic; water becomes a decent weapon against the opposite holiness enemies; various other minor changes)
+    - http://l.j-factor.com/nethack/holy.diff
 - fourk rename little dog to puppy (a9b2127)
 - L's Spell of Clairvoyance patch: can be centered anywhere on the level
 - alignment quests? chaotic -> mission, kill lawful boss; lawful -> mission, kill chaotic boss; neutral -> both bosses are fighting and you have to stop it
