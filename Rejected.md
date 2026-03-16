@@ -202,4 +202,9 @@
     remove all levelporting in Gehennom) so this is obsolete.
 - #1967: Buff the potion of gain energy so that it refills around 100 points of Pw.
   - discarded in favor of other gain energy buffs
+- make full healing not chop off your level cap (SAVEBREAK: STRUCT YOU)
+  - discarded in favor of restore ability being made capable of restoring those
+    levels
+- #1496: Give Sunsword an invoke effect that creates permanent light in a radius like the wand of light. "PRAISE THE SUN" optional.
+  - Vanilla has added an invoke effect of a blinding beam to Sunsword, and that is probably a little more useful than this would be
 

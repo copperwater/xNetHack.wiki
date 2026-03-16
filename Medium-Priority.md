@@ -27,12 +27,6 @@ New themed room ideas go here.
 - stolen from unnethack: pacman room
 
 ### The Great Restore Ability Potion Buffs Patch
-- #1771: Cancelled monsters can quaff potions of restore ability or gain energy to uncancel themselves.
-- #1992: Restore ability (potion or spell) also cures wounded legs, "restoring your ability" to jump, kick, carry, etc, and will cure most status ailments as well.
-  - #2009: Remove restore ability vapors healing monsters to max HP, because that makes no sense. Instead it should cure status ailments.
-  - Monsters should also be able to drink restore ability to cure status ailments.
-- #1353: dip negative enchantment item in restore ability sets it to +0 if potion is blessed and adds 1 point if uncursed (stacks with erosion fixing).
-- #2600: Dipping a spellbook in a potion of restore ability will restore all of its read charges.
 - #2645: If you are only getting one attribute restored from a potion of restore ability, it selects the one that is the most points below its former maximum, rather than picking randomly. Or else you just get to pick the stat you are restoring.
 - #3044: Make the potion of restore ability alchemizable somehow. Possibly with something non-straightforward but making use of junk potions, like healing + sickness. randomized recipe between healing+sleeping, healing+hallu, healing+conf?
 
@@ -69,7 +63,6 @@ ARTIFACT by default.
 - #3542: Because Vorpal Blade delivering random, unpredictable instadeath is not fun to be on the receiving end of, replace it (or just replace its instadeath effect) with a "chaos blade" that has a bunch of random unpredictable effects, including some that may backfire on the user. Such a new artifact would almost certainly be chaotic rather than neutral.
 - #3721: "The Amulet of Vitality", an amulet of drain resistance that provides poison resistance and hungerless regeneration when worn and also increases your HP maximum by 20% (this bit would be blocked by a deterministic HP system, because then the HP maximum has to go back down by 20% when you remove it). Note: this could be implemented in a game that doesn't have the amulet of drain resistance by instead making its base item the amulet versus poison and giving it drain resistance when worn.
 - #3745: Artifact flint stone named Curse Eater: every time you are hit with a curse items effect, the gray stone absorbs the curse instead and loses one level of beatitude. If it absorbs a curse while already cursed, it crumbles. Carrying multiple stones will make a curse items effect hit only one of the stones, chosen randomly.
-- #3783: _Amulet of Storms_, an artifact amulet of flying that additionally grants shock resistance when worn, and allows you to pacify true v monsters (i.e. not alternative forms of other monsters that happen to be turned into a vortex as a defined alternative form, such as vampires and the Wizard of Yendor, but counting shapechangers such as chameleons) when chatting to them.
 - #3808: An unaligned artifact amulet versus poison which also raises Constitution to 25 when worn.
 - #3809: An artifact amulet of magical breathing which also completely protects your inventory from water damage when worn.
 - #3909: A Rogue-aligned artifact (either a first gift or a crowning gift) that is some sort of small blade whose invoke effect allows you to teleport behind nearby enemies and attack them, perhaps with bonus backstab damage for a short time. [invoke for controllable teleport is possibly a bit too powerful; limiting it to visible spaces or non-visible spaces within a small radius could be used instead]
@@ -211,7 +204,6 @@ These should probably wait for the Ranger quest overhaul.
   - this attack (plus maybe a similar attack added to rogue player monsters and even rogue players) can't steal worn gear.
 - make a proper g.seed variable and init it in newgame() with extra entropy, use it in deterministic funcs, etc. (SAVEBREAK: GLOBAL STATE)
 - adjust bones so that portal levels are fine (delete the portal; can_make_bones)
-- one bit from arc quest redesign that didn't make it into final product: guardians joke about pots of obj detect
 - Make hitting monsters with a c corpse a delayed instadeath. (Likely SAVEBREAK: STRUCT MONST as there probably isn't currently anything in the monst struct that could track a delayed stoning timer.)
 - splicehack encyclopedia item (1ea7680) (SAVEBREAK: NEW OBJECT)
     - piggyback on and change definition of
@@ -222,8 +214,6 @@ These should probably wait for the Ranger quest overhaul.
 - evilhack skill tweaks (c5689, 856fd27); fourk skill tweaks (356a02b)
 - Add randomized descriptions and tiles to a bunch of tools (the greg88 proposal). Descriptions are on separate etherpad, proof of concept patch exists for flutes. (NEW TILES)
 - The Oracle's first major consultation is free, and subsequent ones are cheaper than they are now.
-- Fix unicorn logic of "making guesses" = extra luck
-    - Any non-formally-identified gem thrown at a unicorn should
 - evilhack/sporkhack the quest leader fixes and erodeproofs artifact (7af000e)
 - evilhack/sporkhack reduced diluted potion effects (df086f6)
 - evilhack shapeshifters revert to their normal form when killed (efcde8f)
@@ -232,9 +222,7 @@ These should probably wait for the Ranger quest overhaul.
 - evilhack medusa buffing, minus giant anaconda (dacf253, dfed328)
     - stick mostly with buffing defense; I don't really think she needs a bow and arrows.
     - This isn't in this commit, but it would be nice if she could target any external blinding item you have, making intrinsic blindness the "safer" option.
-- consider toning down iron-to-silver prob from 5/100 to maybe 1 or 2
-- evilhack wand of cancellation on monster message (3e694aa)
-- fourk ammo buff (bf4ea94c)
+- fourk ammo buff: arrows do extra +1 vs small, darts do extra +1 to all (bf4ea94c)
     - maybe fold into other weapon damage alterations?
 - fourk starting gear for various roles (250a212, cdb66fa, f695929, 48819fc, d0d1157, 6ee563f, a45ee4f, 70017da, 9c24107, 2be3963, df8b577, c5764c9)
 - fourk gehennom rodney/other monster inventory boosts (7bd3fe9)
@@ -365,8 +353,7 @@ These should probably wait for the Ranger quest overhaul.
     - perhaps trade off Sunsword/Sunflash's double damage to undead with a modest damage bonus, but stack up nice effects like this on it.
   - fourk trollsbane/sunsword instapetrification (1d1342a)
   - evilhack sunsword ability to TOTALLY SMASH the undead and instaburn them to a crisp
-  - #1496: Give Sunsword an invoke effect that creates permanent light in a radius like the wand of light. "PRAISE THE SUN" optional.
-    - #2124: Trollsbane can be invoked to instapetrify all trolls in the affected light radius.
+  - #2124: Trollsbane can be invoked to instapetrify all trolls in the affected light radius.
   - possible encyclopedia entry: RotK quote about a star descended into the very earth
 - Restrict enhancing to a skill level unless XL is high enough. Proposed is tier^2 - no expert till 9, master till 16, etc. Or 5/10/15/20 for S/E/M/GM.
 - Spears can pierce through a small enemy and hit something behind at high skill.
@@ -376,7 +363,6 @@ These should probably wait for the Ranger quest overhaul.
   - Tentatively, uncursing will trigger in the 200-400\*XL threshold, only if you have a cursed item in open inventory. No affliction curing.
 - Rangers can ride without a saddle but this treats it as if they were a skill level lower. Unskilled is still treated as unskilled.
   - They also train riding much more slowly if riding without a saddle.
-- Add a new material list for amulets that includes gemstone as a material. Also wood, bone, plastic?, mineral
 - Level-wide effects for demon lords: Juiblex causes green slimes to rise when a corpse would rot away, Orcus causes shades to rise when a living humanoid monster dies. This also works on either Gehennom level adjacent to theirs, so long as they have not been killed.
 - Amulet versus curses: catches and negates all curses a la Magicbane. (SAVEBREAK, NEW TILE)
 - gas spore makes stinking cloud appear on dying, size dependent on level
@@ -696,7 +682,6 @@ These should probably wait for the Ranger quest overhaul.
 - #1913: New container trap effect: a monster is generated from the box (was hiding in the box and pops out at you), taking you by surprise. It gets a free attack on you. Technical notes: roll random monsters until getting one that's MZ_TINY or conceals(). Paralyze the player for 1 turn.
 - #1917: If you try to drink a potion underwater, it will first go through the normal dilution routine. This means that an undiluted potion will become diluted (but will generally be fine to drink), a diluted potion will become water (and thus useless), and a potion of acid will blow up in your face.
 - #1918: Swap the blessed and cursed effects of the potion of acid, which means that blessed acid is *more powerful acid*, while cursed acid is kind of cruddy.
-- #1931: Getting hit in the head by a potion deals a small amount of damage (unless wearing a helmet). Death reason if this kills you is "hit in the head by a potion". Should also be implemented for monsters.
 - #1942: Boulders deal 5d4 damage instead of 1d20.
 - #1948: Spellbooks can generate pre-read. They will always have at least 1 use remaining in them (and that will be uncommon), but they are not always new spellbooks. Iterate e.g. while (!rn2(4) && spestudied < MAX_SPELL_STUDY - 1) spestudied++;
 - #1973: When you equip a ring of hunger, give a message "Your stomach rumbles." with appropriate body_part

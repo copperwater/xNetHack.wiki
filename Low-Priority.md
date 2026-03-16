@@ -501,4 +501,3 @@ to limbo or the rejected bin.
 - **[Blocked by non-artifact gifts]** #3687: In variants where your god can gift non-artifact items: Track which items have been gifted, and never gift "duplicates" - e.g. don't gift a suit of armor if one has already been gifted in the current game, or a second battle-axe.
 - **[Blocked by wind blast]** #2961: There is a small percentage chance that any vortex monster hit by a wind blast is dispersed and instakilled. (Air elementals are immune to this, and they're not vortices anyway.)
 - **[Blocked by monster AI improvements]** #3360: Dragons that generate at level creation time also spawn a hoard of gold beneath them, similar to how concealing monsters generate items to hide beneath. Possibly, their AI recognizes the horde as theirs and they are reluctant to stray off of it or far from it as long as there is gold there.
-- make full healing not chop off your level cap (SAVEBREAK: STRUCT YOU)
