@@ -10,21 +10,33 @@ picked up into a new version than ideas near the bottom.
 ### Themed Rooms Checklist
 
 New themed room ideas go here.
-- Dragon hoard #3483 (individual dragon's?)
+- Dragon hoard #3483 (individual dragon's, with the dragon spawning asleep rather than waiting. hoard pile should only be adjacent to the dragon)
 - #2167: Special "cell" room. Only valid if one end of the room has no doors. It generates a line of iron bars across this end of the room, with a locked (iron if possible) door somewhere in the line. Independently, it may contain: a prisoner, a sink, a bed (if those exist), and 1-2 chests with random contents.
   - There is already a prison room, but this one is fine too if the joinability problem is solved.
-- Something that generates multiple rooms somehow?
 - wizard's tower (not that Wizard, doesn't have to look like his traditional tower) containing a full moat with a smaller undiggable structure inside with a scroll and 2 spellbooks
-- Chasm - filled with open air (one pool-style, one vertical crack-style, only on high difficulty. there could also be one with a 3x3 magic platform surrounded by a 2-wide ring of air surrounded by normal floor, or possibly no floor)
-- Square room similar to "crossed X of water" but with fixed dimensions and a fountain in the center
+- Chasm - filled with open air (one pool-style, one vertical crack-style, only at high level difficulty. there could also be one with a 3x3 magic platform surrounded by a 2-wide ring of air surrounded by normal floor, or possibly no floor)
+- Square room similar to "crossed X of water" but with fixed dimensions and a fountain in the center. Or adjust "crossed X of water" so it only puts a fountain in the center when the dimensions are both odd.
 - Large cavern room: start with a large blob and then repeatedly pick points around the edges to make into walls
 - gehennom special rooms implementation: (after implementing these, retire the
   gehennom special room code)
   - abattoir: maybe, maybe not, would sort of have to keep the abattoir special
     room type and its nausea
+  - submerged room (fill): room full of water with sea monsters and a chest of treasure. This was planned for xnh9.0 but removed because of a couple vanilla bugs preventing it from happening.
 - room with crenellated walls
 - room that isn't completely crenellated but has a couple 1- or 2-deep niches
 - stolen from unnethack: pacman room
+- room with several wands, but they all have only 1-3 charges left
+- Red Room (and other color rooms) (fill): containing many red monsters, objects, lava, etc. Planned for xnh9.0 but rejected because there is no easy way to return random objects or monsters by their color.
+- secret compartment room with a secret door leading into a room with some treasure (this may need to wait on something that prevents the smaller room from being joined, but perhaps it can be done by making it nonjoined)
+- Room in the shape of a cat face
+- Regular Honeycomb: single hexagonal beehive room (also, just an empty hexagonal room). use the two hexagonal bigroom as a scale model
+- Elliptical room (maybe vertical one too)
+- Elliptical ring room (the height of "Ring, medium" but stretched horizontally
+- Triangle room in all 4 orientations
+- X room
+- "xnh" letter shape room
+- room consisting of two mostly disconnected but connected at one corner squares, in both possible flip states, like Angular Isles. random fill.
+- stone circle room: minimum width and height for eligibility, contains a ragged circle of boulders (using a selection.circle to make a ring)
 
 ### The Great Restore Ability Potion Buffs Patch
 - #2645: If you are only getting one attribute restored from a potion of restore ability, it selects the one that is the most points below its former maximum, rather than picking randomly. Or else you just get to pick the stat you are restoring.
@@ -69,7 +81,7 @@ ARTIFACT by default.
 - #4035: Artifact ring that provides a cocktail of basic resistances all at once (fire, cold, shock, poison, maybe sleep, maybe acid). This is interesting primarily because it is very useful early in the game and then becomes progressively less useful later on as the hero gets intrinsic resistances. Could be named "The Ring of Everything Resistance" or "The Chromatic Ring".
 - #2092: New artifact dagger *The Barrow-blade of Cardolan*: unaligned, has a flat +d2 versus all, a flat +d10 versus undead, and instakills all W, ghosts, and shades. Encyclopedia entry from Return of the King.
 - #2095: Artifact unaligned shuriken *The Silver Star*: deals +d8 damage to all targets. Like Mjollnir, it returns to the player's inventory after being thrown, but doesn't have any chance of hitting the player. Since there is only one of it, it cannot be multishot. This could be a good first sacrifice gift for Monks, but possibly not.
-- #2108: New artifact *Gungnir*, an unaligned spear (spear of Odin from Norse mythology). Confers nothing, but has +20 to hit (or whatever is necessary to make a hit basically guaranteed) and +d8 damage. Note that SpliceHack implements Gungnir, but not as described here. A cool addition could be to adjust the base type of spear to match the player's race (gnomes get a regular spear).
+- #2108: New artifact *Gungnir*, an unaligned spear (spear of Odin from Norse mythology). Confers nothing, but has +20 to hit (or whatever is necessary to make a hit basically guaranteed) and +d8 damage. Note that SpliceHack implements Gungnir, but not as described here. A cool addition could be to adjust the base type of spear to match the player's race (gnomes get a regular spear). The mythology behind it indicates it's a dwarvish spear though.
 - #2109: Convert the Master Key of Thievery's base item type to a lockpick. Because flavor-wise, giving Rogues a key means they never have to pick locks again. Big question: should it be renamed?
 - #832: Clubs may stun monsters that they hit. Perhaps the chance increases with skill, such as 0% unskilled, 10% basic, 20% skilled, 40% expert.
 - #2118: New artifact *The Silver Shoes*, silver low boots that levelport you when invoked. They are the shoes worn by Dorothy in The Wonderful Wizard of Oz.
@@ -93,7 +105,8 @@ ARTIFACT by default.
 
 ### Longbow of Diana buffs
 
-These should probably wait for the Ranger quest overhaul.
+These should probably wait for the Ranger quest overhaul... which is slated for
+10.0. The time has come!
 
 - #2933: Invoking the Longbow of Diana gives you light arrows. These are a special object, weightless, created with the same enchantment as the Longbow, but attempting to enchant them further will fail (maybe making the enchanted arrows evaporate). If they leave your inventory for any reason, they will vanish. As a weapon, they are very powerful (to the point of probably instakilling most weaker monsters they hit). To prevent the player stockpiling them, the invoke effect will only top up the amount of them in your inventory to 5. When a light arrow strikes a target or falls to the ground (and vanishes in the process), it permanently lights up the surrounding area. (SAVEBREAK, NEW TILE)
 - "recall ammo" idea, which is sitting as a spell idea in limbo, but the aspect of it about the Longbow recalling ammo upon invoke is not a bad idea
@@ -101,7 +114,7 @@ These should probably wait for the Ranger quest overhaul.
 
 ### Chest Obj Materials Differentiation
 - Material hatred for boxes is already established.
-- Metal chests of any type: cannot kick them open to break their lock (they make a "Clang!" noise, not "Thud!")
+- Metal chests of any type: cannot kick them open to break their lock (they make a "Clang!" noise, not "Thud!") and cannot force them open, or have a much higher chance of breaking your weapon when forcing them open
 - Iron chests: flavor as iron safes (look at evilhack commit 7acedb2, unnethack 3b4c665)
   - Make iron boxes unforceable, call them 'iron safe' in objnam.c, add to wish parser as an alias for an iron large box
   - Add stethoscope interaction for cracking - this might take a while in game time
@@ -157,13 +170,13 @@ These should probably wait for the Ranger quest overhaul.
   - This doesn't have to be a new monster that does that, it's probably a stronger idea if it's a general strategy that can be used by clever monsters.
 - #3684: Make it possible to define a "retreat point", or a set of retreat points, for a warping boss monster. They will warp to that point to retreat, rather than always picking the upstairs. Possibly, if they have multiple retreat points, they will only ever use the first one they randomly select. [this can be defined in lua rather than using inert traps as the original suggestion went]
 - #3963: Monsters that exist in groups are currently completely individualistic and try nothing more complex than charging towards the player and hitting in melee once they get there. This makes it easy for the player to cheese what would otherwise be tough battles, e.g. by standing in a doorway and killing them one by one, or by kiting them. There are some proposals for smarter AI:
-- If a single monster in a group is next to the player, try to pull back until allies can get next to the player.
-- Avoid doorways and narrow corridors; if you are in an open space, stay there unless you decide to move to another open space, and hang back from the doorway where the hero is, forcing them to enter the room in order to pass.
-- Groups of intelligent monsters also try to stay out of the way of ranged fire if possible.
-- If the current strategy is to defend a certain area, form ranks to block the player from reaching it.
-- Pincer maneuvers; some monsters of a group will split up and try to get behind the hero or attack from another side. If the pincering group hasn't gotten in position yet, the other group will fall back until they catch up.
-- Wolf pack: the monster of the class with the highest level, or failing that the highest max HP, "leads" the pack, and all other members key in on this leader and follow it. This means if you get the leader to flee, the rest of the pack will flee as well.
-- The Yendorian Army can form a phalanx, which is an ordered rectangle of soldiers. Will stick to wide open areas, try to stay out of the range of ranged attacks until they can swarm around you. Enemies forming a phalanx could receive to-hit and AC boosts.
+  - If a single monster in a group is next to the player, try to pull back until allies can get next to the player.
+  - Avoid doorways and narrow corridors; if you are in an open space, stay there unless you decide to move to another open space, and hang back from the doorway where the hero is, forcing them to enter the room in order to pass.
+  - Groups of intelligent monsters also try to stay out of the way of ranged fire if possible.
+  - If the current strategy is to defend a certain area, form ranks to block the player from reaching it.
+  - Pincer maneuvers; some monsters of a group will split up and try to get behind the hero or attack from another side. If the pincering group hasn't gotten in position yet, the other group will fall back until they catch up.
+  - Wolf pack: the monster of the class with the highest level, or failing that the highest max HP, "leads" the pack, and all other members key in on this leader and follow it. This means if you get the leader to flee, the rest of the pack will flee as well.
+  - The Yendorian Army can form a phalanx, which is an ordered rectangle of soldiers. Will stick to wide open areas, try to stay out of the range of ranged attacks until they can swarm around you. Enemies forming a phalanx could receive to-hit and AC boosts.
 - #3960: "Leaders" of a group of monsters (loosely defined as a M2_LORD or M2_PRINCE monster, when several monsters of the same monster class are nearby) will try to put the group between them and the player. The presence of a leader could also buff the strategy or intelligence of the group it is in.
 
 ### Player fear system
@@ -194,7 +207,7 @@ These should probably wait for the Ranger quest overhaul.
 ## Other ideas
 
 - #3018: Add more sources of nausea, particularly in the late game, because it's an underutilized debuff that only really is relevant early. Proposed sources:
-  - Certain types of demons (hezrou) or the presence of certain demon lords such as Baalzebub or Juiblex.
+  - The presence of certain demon lords such as Baalzebub or Juiblex.
   - When you are hit with a disease attack but for some reason don't get deathly sick, or are already deathly sick.
   - Stepping over a rotting corpse.
   - Some smallish chance every turn you are in a cockatrice nest.
@@ -202,7 +215,7 @@ These should probably wait for the Ranger quest overhaul.
 - remove secret passage closets
 - give the master of thieves an intelligent stealing attack
   - this attack (plus maybe a similar attack added to rogue player monsters and even rogue players) can't steal worn gear.
-- make a proper g.seed variable and init it in newgame() with extra entropy, use it in deterministic funcs, etc. (SAVEBREAK: GLOBAL STATE)
+- make a proper svs.seed variable and init it in newgame() with extra entropy, use it in deterministic funcs, etc. (SAVEBREAK: GLOBAL STATE)
 - adjust bones so that portal levels are fine (delete the portal; can_make_bones)
 - Make hitting monsters with a c corpse a delayed instadeath. (Likely SAVEBREAK: STRUCT MONST as there probably isn't currently anything in the monst struct that could track a delayed stoning timer.)
 - splicehack encyclopedia item (1ea7680) (SAVEBREAK: NEW OBJECT)
@@ -380,7 +393,7 @@ These should probably wait for the Ranger quest overhaul.
 - Change polymorph spell to beam with max range of 1. Can still be used on objects, but only 1 pile. Wand is unchanged.
   - #849: ... In addition, golem formation is made much more aggressive and item-destructive to discourage one-large-stack polypiling.
 - Pets shouldn't run into traps that the hero knows about but the pet may not.
-- shk condescension for buying high level spellbooks
+- shk condescension for buying high level spellbooks (#1792)
   - better, tie this into spellbook read failure chance and have them condescend if your fail % is 80 or higher
 - reduce the base weight of harps to 15 or 20
   - also reduce other base weights: amulets should be less than 20, potions have been considered for weight reduction for a while
@@ -1028,7 +1041,7 @@ These should probably wait for the Ranger quest overhaul.
 - #3604: Scrolls of enchant armor should prompt the player to choose a piece of armor to enchant rather than picking randomly, since in nearly all cases they are used on a single specific piece of armor by removing all other armor anyway. It should also say "This is an enchant armor scroll." and auto-identify itself if not previously identified. (gebulmer PR exists for this against vanilla)
 - #3652: Given that erinyes are a near-unique monster, they should be made far stronger than they currently are.
 - #3659: You can apply an equipped small shield (or possibly other types of shields) to attack a monster with a shield bash. This could be treated either like a blunt weapon attack, or more likely as a special effect which has a chance of stunning the target. Stunning odds could be higher for either more martial-based roles, or could use a shield skill and scale with that.
-- #3663: Any item can be dipped into a potion of levitation to permanently reduce its weight by 20%. This uses up the potion, and it will only affect the item's base weight, not the weight of any contents (i.e. a bag of holding thus dipped will weigh 12 + contents instead of 15 + contents). It will no longer stack with items that aren't weight-reduced. Cannot be wished for (since it would be only for wizard mode anyway). (SAVEBREAK)
+- #3663: Any item can be dipped into a potion of levitation to permanently reduce its weight by 20%. This uses up the potion, and it will only affect the item's base weight, not the weight of any contents (i.e. a bag of holding thus dipped will weigh 12 + contents instead of 15 + contents). It will no longer stack with items that aren't weight-reduced. Cannot be wished for (since it would be only for wizard mode anyway). (SAVEBREAK) (this YANI was expanded on)
 - #3675: The blessed effect of the scroll of amnesia allows you to choose the skills (and spells?) you want to forget, which allows you to reskill more efficiently. [subject to reviewing if there's any consideration about making reskilling too easy with this]
 - #3694: A reduced version of the Wands Balance Patch in which there is still a new wand-use skill, but not varying wand effects at different levels of skill (because the skill of the wielder shouldn't affect the magic in the wand). Instead, increased wand skill gives you higher accuracy (no more/much less missing Rodney with a death ray, for instance) and perhaps other perks such as being able to zap a wand once per turn as a bonus action, as with a stethoscope. (SAVEBREAK) [and also look at dnh wand skill implementation]
 - #3697: Scrolls of scare monster that have the "already picked up once" flag set are given some descriptor that can clue players into which of two stacks has been picked up or has not. However, this is only shown when scare monster is identified, so it can't be used to trivially identify the scroll without letting one turn to dust.
