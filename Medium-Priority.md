@@ -420,7 +420,7 @@ These should probably wait for the Ranger quest overhaul.
   - Perhaps it should port the transient code from TNNT for the summoned monsters' possessions, as well, if that can be generalized beyond the NPC deathmatch hardcoding.
   - #672: Add a "summoned" bitfield to struct monst, which is used to identify monsters that have been created through magical means. Should be a bitfield rather than a flag so that it can track different details of how it was summoned (from trap/wand/etc, by player or by something else; it probably doesn't warrant a mextra struct). Summoned monsters can have various anti-farming nerfs applied to them: no training skills, no corpses, no deathdrops, no starting inventory, no experience, etc. Possibly, summoned monsters also disappear after a few hundred turns.
     - training skills is probably OK to leave in
-- gelcube auto-engulf items that hit it in midair
+- #1585: Gelatinous cubes automatically engulf items thrown at them rather than the items falling to the floor.
 - unicorns anger if they see you wield, attack with, or apply a unihorn
   - note however that they won't directly attack you. this will typically only apply to coaligned unicorns, as crossaligned won't be peaceful.
   - Corollary feature: unicorns are "intelligent" and should be added to the list of monsters that anger by seeing you attack a peaceful (neighing).
@@ -604,7 +604,6 @@ These should probably wait for the Ranger quest overhaul.
 - Merge the wand of enlightenment into the wand of probing, giving it enlightenment when zapped at the player. (SAVEBREAK, tile doesn't necessarily have to be removed, it could just become another randomized wand appearance)
 - #1574: Spellbook of probing, in the divination school, that works like the wand but only works at touch range. Zapping it at yourself at skilled grants enlightenment. (SAVEBREAK, NEW TILE)
 - #1577: Unicorns of different colors grudge each other.
-- #1585: Gelatinous cubes automatically engulf items thrown at them rather than the items falling to the floor.
 - #1586: Foocubi gain a level when you get a negative result from them. This should perhaps be extended to other types of enemies with draining powers.
   - This may require revisiting the foocubus formula, which was scaled for the natural levels of foocubi. Perhaps they gain a fixed amount of maxHP instead and level up sporadically. Or there is a % chance of them gaining a level.
 - You can weaponize globs of green slime to forcibly transform other monsters into slime, by hitting them with it in melee or ranged combat. Subject to a monster magic resistance check for the transformation to work; whether it does or not, the glob is used up.
