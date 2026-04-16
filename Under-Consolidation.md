@@ -185,3 +185,10 @@ the consolidated ideas should go off to some other list.
 ### Religion, alignment, and god stuff
 - #2230: The more gold you pay to a priest, the stronger his god becomes. Newly generated priests of that god could get better equipment, or altars of that god might be harder to convert. In Moloch's case, Gehennom gets slightly harder if you pour a lot of gold into his temple. This applies with money donated to your own god as well, but the effects are naturally less visible since you won't go around fighting your own priests or converting your own altars.
   - Requires at the least separate god tracking.
+
+### Spoilery mechanics
+There was at some point a proposal for a "spoiled" option meaning "I am spoiled and want stuff I'm spoiled about to give me good QOL".
+- Are there ever intentional bohsplosions? if not, should the protections against them be stronger? dnh pickup.c has a "this combination is a little too explosive" and prevents putting an identified cancelwand into a boh. but this does not allow you to put harmless uncharged cancelwands or bags of tricks in for storage. should you be able to put a blowing-up item into a boh if it's the only item? or should it prompt the user (with a prompt that requires an explicit y)
+  - bohsplosions cause a 3x3 explosion rather than just 6d6 damage to the user. this gives a clear reason why you might want to intentionally explode one; however, this doesn't preclude making it harder to do it accidentally, just not impossible
+- fourk auto-id all involved items when dipping amethyst into booze
+  - also maybe add messages to justify those identifications

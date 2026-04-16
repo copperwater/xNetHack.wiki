@@ -7,6 +7,19 @@ picked up into a new version than ideas near the bottom.
 
 ## Consolidation Zone
 
+### Ranger Quest Overhaul (10.0) Related
+- rangers start with all types of launchers and ammo identified
+- Rangers can ride without a saddle but this treats it as if they were a skill level lower. Unskilled is still treated as unskilled.
+  - They also train riding much more slowly if riding without a saddle.
+- #1643: Satyr, a <span class="nhsym clr-brown">h</span> monster that is either chaotic or lawful (either could fit), are always male, generate with booze frequently, and chase after any nymphs nearby (who flee or teleport from them). Appear in the Ranger quest frequently. (SAVEBREAK, NEW TILE)
+  - The bit about chasing nymphs and them fleeing is not really possible under current AI rules.
+- #4389: Rangers break wands on their knee rather than raising it high over their head, because that's what they're used to doing with firewood.
+- #2880: Rangers get an alignment penalty for destroying (cutting down, burning, etc) trees.
+- #2220: Rangers get an alignment bonus for catching a hostile monster in a player-set bear trap.
+- #2536: Allow human Rangers to play as lawful. (Note: this will involve changing the Quest text a bit so that it doesn't refer to lawful as the enemy.)
+- #2565: Rangers have a special bonus towards searching for pits.
+- #2256: Rangers have a significantly better chance than other roles at untrapping beartraps (perhaps even just 100%).
+
 ### Themed Rooms Checklist
 
 New themed room ideas go here.
@@ -99,9 +112,11 @@ ARTIFACT by default.
   - Plus, acts as a fiqhack divine antenna
   - Or, invoking it gives temporary intrinsic Pw regen boost, which doesn't add
     up to as much as the former single boost of energy
-- **[Blocked by a deterministic HP system]]** Scalpel that turns potions into healing (healer first sacrifice gift) (SAVEBREAK: NEW ARTIFACT)
+- **[Blocked by a deterministic HP system]]** Scalpel that turns potions into healing (healer first sacrifice gift)
   - This has huge potential for alchemy abuse. Either a limitation on the healing-alchemy system must come first (deterministic HP?) or there must be some additional limitation to this artifact.
 - #3432: Minor artifact ring of regeneration whose main ability is not making you hunger any faster than normal while wearing it.
+- #4437: Artifact suit of armor (type is unspecified, perhaps a ring mail or chain mail) that is unaligned and operates like magic armor in the Legend of Zelda. When worn, it drains your gold at a constant rate, and when you take damage, you lose a somewhat randomized amount of gold, in exchange for partially or completely negating the damage. Gold is consumed at some rate higher than 1 per turn, and it is lost for damage at some rate higher than 1 per hit point. If you have no gold while wearing it, you become either very slow or very encumbered. Croesus may occasionally generate wearing this armor, along with some gold to supply it. Otherwise it generates like any unaligned artifact.
+- possible artifact "The Rod of Concealment" that takes the orb of detection's invoke-for-invis power. Is a wand of make invisible.
 
 ### Longbow of Diana buffs
 
@@ -240,16 +255,12 @@ These should probably wait for the Ranger quest overhaul... which is slated for
 - fourk buff the ENERGY_BOOST invoke effect (625ee9a)
 - add in more strong role-based spell restrictions, i.e. wizards straight up cannot learn clerical spells
 - fourk give healers other herbs in starting inventory (dc2496b) (makes them less differentiated from pri though?)
-- Are there ever intentional bohsplosions? if not, should the protections against them be stronger? dnh pickup.c has a "this combination is a little too explosive" and prevents putting an identified cancelwand into a boh. but this does not allow you to put harmless uncharged cancelwands or bags of tricks in for storage. should you be able to put a blowing-up item into a boh if it's the only item? or should it prompt the user (with a prompt that requires an explicit y)
-  - bohsplosions cause a 3x3 explosion rather than just 6d6 damage to the user. this gives a clear reason why you might want to intentionally explode one; however, this doesn't preclude making it harder to do it accidentally, just not impossible
 - fourk reduce sleep duration from d25s to d6s (94bd875, a08ef278)
 - fourk gremlins don't split themselves if peaceful (e456ecc)
 - fourk reduce number of uncursed +0 weapons (b284ef7)
   - don't want to make +3 stuff super common or reduce the pool of usable weapons by making 1/8 more of them cursed. 25% is probably too high. Maybe 10%.
   - This should use rne(3), not the usual rne(2) - should be harder to generate higher enchantment
   - blessings and curses should be equal, and not a definite indicator of positive/negative enchantment. It's more interesting if a cursed +2 or blessed -1 weapon can generate.
-- fourk auto-id all involved items when dipping amethyst into booze
-  - also maybe add messages to justify those identifications
 - splicehack art rooms (implement as themed rooms)
 - Elronnd "there are several objects here" -> "there are several weapons/daggers here" if possible to reduce what is here to a more specific word
 - fourk give snickersnee free action (0b35aaa)
@@ -289,10 +300,8 @@ These should probably wait for the Ranger quest overhaul... which is slated for
 - unnethack remove quest turn limit (6c2411)
   - rather than dropping threshold to 3, make the minimum either 20, or "at current max"
 - unnethack galloping depends on riding skill (7d4488)
-- unnethack autoid bknown on tins produced from kit (bba02)
 - unnethack allow bribing of watchmen, but NOT guards (5627a, 51c94)
-- unnethack noncursed charging identifies charge count (b825f)
-- ring charging rules revamp too (you get a warning, otrapped is set)
+- ring charging rules revamp (you get a warning, otrapped is set, probably chargeable rings produced by polypiling start out with this set)
 - unnethack metallivores can eat iron bars (986c6)
   - note that this potentially makes levels like the "scary monster in cage" themed room more dangerous, and would probably block the "iron zoo" minetown (not that that's planned)
 - Tree cutting patch, dropping mundane clubs and quarterstaves. (bilious 67)
@@ -306,7 +315,7 @@ These should probably wait for the Ranger quest overhaul... which is slated for
   - Wishlist add-ons: objnam.c clearly displays the box as a coffin, and the coffin is named with a vampire name (created from [Title] + [Name], eg "Lady Nocturne"). When the vampire is created, it is given the name on the coffin. Another add-on is that coffins generated at sufficiently low level difficulty contain a slain vampire (beheaded and staked).
 - unnethack make K ungenocidable (07cd5)
 - unnethack nameemptywands option (92547, 04e3b, 6f7c3, 1b759, 71aa6) (probable SAVEBREAK)
-  - possibly just make this regular functionality and see if anyone complains
+  - instead of doing this, have no option, add a hknown obj flag (recHarge known) for anything that can show a recharge count, and break this out of the known flag, and set known when a wand or chargeable tool goes to 0. if known is true but hknown is not, display the charges as (0:?)
 - unnethack dungeon ferns and devil's snare (58c1e) (SAVEBREAK)
 - unnethack auto ID wands (6689b, 1dc12, be8dd)
   - Excise the part where the game does 'spoiled deductions'. Logic should be: if zapping teleport at a monster and you can spot it at both src and dest and src is not dest, id it. If zapping make invisible at a monster and you get the "foo turns transparent!" message, id it (this may already exist).
@@ -318,8 +327,6 @@ These should probably wait for the Ranger quest overhaul... which is slated for
 - kicking a tree may summon a wood nymph instead of bees (variation of Malcolm Ryan patch)
 - FIQ make monsters use create monster as a misc item, not defensive
   - Specifically test this to ensure that monsters will not do it when nearby but out of LOS
-- moving down into pit patch (bilious 212)
-  - don't print "ease down" if "slip" message will follow; try to avoid duplicating traptime code
 - oracle cookies patch (bilious 312) (note that this is a Matrix reference)
 - Sometimes create a ghost of yourself next to you when you get lifesaved.
 - Change "You can't fight yourself." to "Why you hitting yourself?" maybe hallucination only?
@@ -348,11 +355,8 @@ These should probably wait for the Ranger quest overhaul... which is slated for
 - Mine's End variant that only generates if Orctown has already generated (and is not guaranteed, maybe a 60% chance) with one shop and some minetown refugees. Extra credit is if you can get a quest from someone to go clear Orctown.
 - Temple priests will uncurse items for some donation amount. Can also cure afflictions for a donation.
   - Tentatively, uncursing will trigger in the 200-400\*XL threshold, only if you have a cursed item in open inventory. No affliction curing.
-- Rangers can ride without a saddle but this treats it as if they were a skill level lower. Unskilled is still treated as unskilled.
-  - They also train riding much more slowly if riding without a saddle.
 - Level-wide effects for demon lords: Juiblex causes green slimes to rise when a corpse would rot away, Orcus causes shades to rise when a living humanoid monster dies. This also works on either Gehennom level adjacent to theirs, so long as they have not been killed.
-- Amulet versus curses: catches and negates all curses a la Magicbane. (SAVEBREAK, NEW TILE)
-- gas spore makes stinking cloud appear on dying, size dependent on level
+- Amulet versus curses: catches and negates all curses a la Magicbane. "icosahedral" description. (SAVEBREAK, NEW TILE)
 - evilhack blessed genocide behavior: kill 2 random species from class, not whole class.
 - Make drain life's beam stop when it hits a target.
 - splicehack monsters that will call out to their allies (6f194484, but do this without a new monflag if possible)
@@ -445,9 +449,7 @@ These should probably wait for the Ranger quest overhaul... which is slated for
 - non-chaotic gods penalize you for consorting with foocubi on their altars or in their temples
 - reduce str/con caps for gnomes
   - dwarf wis cap should be 16, elf dex cap should be > human
-- Soldiers rarely spawn with metal or copper flutes and leather drums (don't want to guarantee getting them from a few barracks pre-castle. perhaps block them from generating in ludios, then maybe .25% chance of a drum, else .25% chance of a drum)
 - tourists start with a leash (only sometimes?)
-- rangers start with all types of launchers and ammo identified
 - add orc corpses to orctown. pre-age orctown corpses so they can't be sacrificed or eaten reliably
 - allow dissolving green mold in plain water to make acid
 - You should be able to sell statues in general stores, particularly if made of gold which are super duper expensive
@@ -580,11 +582,7 @@ These should probably wait for the Ranger quest overhaul... which is slated for
 - #1485: If you attack a peaceful monster, other peaceful monsters that saw the act but grudge the first monster will not be angered.
 - #1491: When you step onto a pit or hole, your chance of falling in is based on your Dexterity rather than being the usual flat 20% chance for traps.
 - #1492: Make it possible to leave bones on certain levels that have a branch entrance in them (mainly mine entrance, sokoban entrance, quest), by virtue of removing the branch entrance before saving it as bones. If branch upstairs are removed in this manner, replace it with a pile of rocks; if downstairs are removed in this manner, replace them with a pit.
-- #1547: Color priests differently to distinguish them from player monsters. Maybe yellow? EvilHack does that
-  - The main problem here is werefoo are already yellow @. But that's likely fine; a priest/wererat conflict is less of a problem than a priest/shk or priest/mplayer conflict (very frequent on astral). Also consider that MONSTERCOLOR can be used to do this, but that's a weak argument unless vanilla compatibility is paramount.
 - #1552: Damage reduction from AC happens before half physical damage instead of afterward.
-- #1553: New mode for #terrain that hilights spaces you or a pet have stepped on. (There is also popular demand for a NetHack4-like display of this on the regular map.)
-  - For room spaces, this could be done via using just rm flags. But it wouldn't work for other terrain types that already use them for something. It will likely have to be done by extending struct rm by a byte (SAVEBREAK) in order to get an additional bit or 2 to flag for this purpose.
 - #1555: Oilskin cloaks prevent you from getting entangled in webs. Greased cloaks do too, but the grease may wear off in the process.
 - #1559: Cursed weapons deal bonus damage to all angelic beings, like blessed weapons do to undead and demons.
 - #1564: If a mind flayer eats your brains while you are confused, it becomes confused.
@@ -604,8 +602,6 @@ These should probably wait for the Ranger quest overhaul... which is slated for
 - #1628: Pixies, an <span class="nhsym clr-brightblue">n</span> monster that can hide under objects. Chatting to them will make them say "Hey! Listen!" as an Ocarina of Time reference. (SAVEBREAK, NEW TILE)
 - #1638: Will-o-the-wisps: gray or possibly bright blue y-class monsters that spawn individually, leave no corpse, and have no attacks except a passive blindness attack. They emit light radius 0 so you can see them, but no surrounding squares, across a dark area. Not infravisible, and could have teleportitis to replicate their folkloric effect of suddenly vanishing. Spawn rarely in swamp rooms and may not spawn at all in a lit area. Most importantly, they have a special AI that causes them to avoid the player and orbit around treasure, especially submerged treasure (occasionally) or around hazards like monsters or traps (commonly). Tame ones specifically prefer to orbit towards buried or submerged treasure. (SAVEBREAK, NEW TILE); also see its implementation in biodiversity patch
 - #1640: Fairies, a <span class="nhsym clr-white">n</span> monster similar to pixies: very small, flying, capable of hiding under objects. However, they are lawfully aligned and (?) always generated peaceful. If you chat to a non-hostile fairy, it will heal you a moderate amount (as in the Legend of Zelda) and become cancelled (a cancelled fairy can no longer heal you). (SAVEBREAK, NEW TILE)
-- #1643: Satyr, a <span class="nhsym clr-brown">h</span> monster that is either chaotic or lawful (either could fit), are always male, generate with booze frequently, and chase after any nymphs nearby (who flee or teleport from them). Appear in the Ranger quest frequently. (SAVEBREAK, NEW TILE)
-  - The bit about chasing nymphs and them fleeing is not really possible under current AI rules.
 - #1645: Fire nymph, <span class="nhsym clr-red">n</span>, which normally only spawn in Gehennom and are noticeably stronger than other nymphs. Have two steal attacks which burn any items stolen, and also a fire attack. They also explode into fire when killed. (SAVEBREAK, NEW TILE)
 - #1647: Aggravate monster from a ring (possibly only from that) gives pets a special behavior: as they are aggravated, they will attack enemies with no regard to their current HP or the enemy's level, basically ignoring the checks that exist. Enemies might also attack pets of their own volition (which they don't do under normal circumstances except in retaliation).
 - #1650: Wandering hostile priests of Moloch occasionally generate in Gehennom.
@@ -718,7 +714,6 @@ These should probably wait for the Ranger quest overhaul... which is slated for
 - #2235: Rename rust traps to "water traps", and the gush of water hitting you may hit your pack, wetting several items. Remember to also implement for monsters.
 - #2246: The player can't cast spells or use magic items while standing on top of an anti-magic field. (Rather than straight up not being able to use the magic items, they would behave either like their non-magic counterparts, or as if they had no charges, as much as possible. Magic instruments would play normally, wands would fail to produce an effect, scrolls would have no effect, and so on.)
 - #2255: Monsters, including the player, under a certain body weight plus inventory weight don't trigger squeaky boards. This weight factor is fairly light, possibly in the low hundreds (so even a player carrying nothing will still trigger it).
-- #2256: Rangers have a significantly better chance than other roles at untrapping beartraps (perhaps even just 100%).
 - #2263: The top level of Vlad's Tower is now an open level with Vlad and his throne, and the vampires and their chests are moved to lower floors. Also Vlad should be awake.
 - #2287: Add some Hitchhiker's Guide easter eggs (probably custom engravings like "Don't Panic" - maybe a random towel?) on dungeon level 42.
 - #2303: Ranged divination effects (monster detection, object detection, clairvoyance, maybe telepathy) are suppressed if the level is not mappable.
@@ -769,13 +764,11 @@ These should probably wait for the Ranger quest overhaul... which is slated for
 - #2519: Replace the existing polyself nerf that 20% of polymorphs turn you into your own race. Instead, have it so that the longer you stay polymorphed, each successive polymorph has a shorter duration. If you stay in your normal form for a while, polymorphs will return to their original duration.
 - #2526: The chance of you catching lycanthropy is boosted on a full moon and zero on a new moon.
 - #2534: Dipping a weapon into a fountain can as a random effect raise its enchantment by one, to a maximum of +1.
-- #2536: Allow human Rangers to play as lawful. (Note: this will involve changing the Quest text a bit so that it doesn't refer to lawful as the enemy.)
 - #2537: Tourists begin the game with 1 or 2 Luck.
   - sure luck might be changing, but why not do this. additional justification is that starting with a small amount of luck isn't gamebreaking because it happens every full moon
 - #2551: Intrinsic aggravate monster from eating dogs and cats lasts for a few thousand turns; actual cannibalism lasts many thousand turns, but neither gives it to you permanently.
 - #2553: Kicking a wall where there is a secret door will always reveal the door and will never hurt you. This first kick may WHAMMM or crash it open as usual for doors.
 - #2557: Break the fumbling intrinsic into fumbling (only for hand-related things, conferred by fumble gloves) and stumbling (only for foot-related things, conferred by stumble boots).
-- #2565: Rangers have a special bonus towards searching for pits.
 - #2568: Give a warning message when temporary speed is about to wear off.
 - #2573: Add a random throne effect that polymorphs you into a level-appropriate royal monster.
 - #2577: You can read the label on a can of grease. This reads "Yendorian Grease. Caution: water-soluble."
@@ -846,7 +839,6 @@ These should probably wait for the Ranger quest overhaul... which is slated for
   - Glass almost always breaks, and can break even if used to bash open a lock.
 - #2877: Giants (including player) don't get stuck in pits. They can step out without wasting any time on the space.
 - When a smoky potion shatters, create a big non-poisonous zero-damage gas cloud on its space.
-- #2880: Rangers get an alignment penalty for destroying (cutting down, burning, etc) trees.
 - #2906: Track the amount of Luck increase you have had from a unicorn. If you steal gems from such a unicorn or kill a unicorn you have gotten Luck from, immediately revert that Luck increase. (SAVEBREAK)
 - #2854: When a monster and a gas cloud are on the same space, and you are adjacent to that space and non-blind, the game should render the monster rather than the cloud.
 - #2855: Giants occasionally generate with a rusty or very rusty two-handed sword or battle-axe, rather than a boulder to throw.
@@ -936,7 +928,6 @@ These should probably wait for the Ranger quest overhaul... which is slated for
 - #2084: The player can learn but never cast spells that they are restricted in. (Infinite pw.)
 - #2144: A very small percentage of closets have a random item generated in them, even if they aren't sealed off.
 - #2148: Random piles of loot can sometimes generate buried in the floor or behind walls on spaces not adjoining any walkable spaces. Nearby engravings are generated to indicate that there is something in the vicinity. Archeologists get an alignment bonus for digging out these items (if this is feasible to implement).
-- #2220: Rangers get an alignment bonus for catching a hostile monster in a player-set bear trap.
 - #2417: When you get a wish from a water demon, it uses the cursed/unlucky wish logic because you're making a deal with a demon.
 - #2590: Gnomes don't have any special cases to generate with daggers, or else they're much less likely to get daggers compared to their other possible starting weapons. And if they do start with daggers, they're much less likely to get stacks. This is to prevent the Mines from being an easy source of dozens and dozens of daggers.
 - EvilHack addition to passivemm that makes the Oracle respond to getting attacked by other monsters.
@@ -974,10 +965,8 @@ These should probably wait for the Ranger quest overhaul... which is slated for
 - #3211: Ring of increase range, which makes all beams, rays, and projectiles you fire travel farther than normal. Possibly chargeable. (SAVEBREAK, NEW ITEM)
 - #3207: If you directly steal from a shop, even if you pacify the shopkeeper afterwards, the word goes out and other shopkeepers may then charge you higher markups. (Even if you killed the shopkeeper, but not if you killed them without actually stealing anything - perhaps the Kops are sharing this information around).
 - grunthack feature in which a death is formatted as e.g. "uruk-hai's orcish arrow" rather than just "orcish arrow"
-- possible artifact "The Rod of Concealment" that takes the orb of detection's invoke-for-invis power. Is a wand of make invisible. (SAVEBREAK, NEW ARTIFACT)
 - consider a version of fourk's bloated where it's still called Satiated, but it does have a slight speed penalty
 - #1858: Assuming the game supports creating temporary regions of non-poisonous gas clouds: broken smoky potions make most of the surrounding terrain will be transformed into non-poisonous gas clouds.
-- #2880: Rangers get an alignment penalty for destroying (cutting down, burning, etc) trees.
 - #2892: To nerf the strategy of dropping the Amulet to cast spells, but not to the point of UnNetHack's teleporting it anywhere on the level, it teleports randomly within a fixed radius every time it's dropped. (Possibly on the Astral Plane it always teleports away from the nearest high altar, so you can't use it to jump ahead.)
 - #2938: Eating royal jelly while polymorphed into a killer bee turns you into a queen bee.
 - #3277: Projectiles of any sort that pass over a web space may stop there and drop on the space, getting "caught in the web".
@@ -985,7 +974,6 @@ These should probably wait for the Ranger quest overhaul... which is slated for
 - #3294: Show the number of available skill points in the #enhance menu.
 - #3302: When faced with a pickup_burden prompt ("You have a little trouble lifting/removing a foo. Continue?") deliberately ignore space, forcing the user to enter y, n or q. These prompts commonly come when removing a lot of items from a bag or picking up many items, and the player is spacing through all of them.
 - #3330: All quest artifacts, even coaligned ones, will evade your grasp if you have not yet finished the quest. This is because they refuse to be handled by someone who hasn't yet proven themselves.
-- #3331: Copper items should generally be colored orange, not yellow, since copper is closer to orange than yellow. (Possibly an exception for explicitly brass items such as the brass lantern, but that might get confusing.)
 - #3335: Prevent giants from accidentally moving on top of a boulder in Sokoban, which incurs a luck penalty. This is probably most easily done by only allowing them to move on top of an unpushable boulder by prefixing the move with m. Another possibility is just to prevent giants from stepping onto boulders in Sokoban at all, giving a message "The ceiling is too low for you to step over this boulder."
 - the bit from #3336 about if you directly killed the quest leader, your own QA blasts you
 - #3350: Certain high level spells require some minimum amount of skill in their school in order to be able to cast them at all. For instance, create familiar should be impossible to cast if you are not at least Basic in clerical spells, perhaps even Skilled, no matter what you do to improve your spellcasting odds.
@@ -1114,12 +1102,9 @@ These should probably wait for the Ranger quest overhaul... which is slated for
 - #4376: Shock resistance (possibly only extrinsic shock resistance) prevents you from being paralyzed by a ghost's sudden appearance even if you lack free action, because you are resistant to being (emotionally) shocked by things.
 - #4383: Shopkeepers value empty wands at 0 and will not buy them.
 - #4387: Vampires shifted into some other form should appear on warning as their true difficulty, rather than the difficulty of their current form. Attentive players are then rewarded for noticing that a wolf or fog cloud is an unusual difficulty 4.
-- #4388: The Amulet of Yendor (and fakes) should have some bright, noticeable color that is not the same as the metal color used by every other amulet type.
-- #4389: Rangers break wands on their knee rather than raising it high over their head, because that's what they're used to doing with firewood.
-- #4406: If you are an elf, you can read runed wands. Tthe message should be something relatively inane, like "Made in [elvish sounding place]". QUICK&EASY
+- #4406: If you are an elf, you can read runed wands. The message should be something relatively inane, like "Made in [elvish sounding place]". QUICK&EASY
 - #4409: Sitting on a saddle (on the floor) gives a YAFM if you have sufficient skill in riding rather than the standard "It's not very comfortable..." Q&E
 - #4423: When running or traveling using the travel command, the hero should not stop to read any engravings or gravestones they happen to pass over. (Q&E, maybe even vanilla PR this)
-- #4437: Artifact suit of armor (type is unspecified, perhaps a ring mail or chain mail) that is unaligned and operates like magic armor in the Legend of Zelda. When worn, it drains your gold at a constant rate, and when you take damage, you lose a somewhat randomized amount of gold, in exchange for partially or completely negating the damage. Gold is consumed at some rate higher than 1 per turn, and it is lost for damage at some rate higher than 1 per hit point. If you have no gold while wearing it, you become either very slow or very encumbered. Croesus may occasionally generate wearing this armor, along with some gold to supply it. Otherwise it generates like any unaligned artifact. (SAVEBREAK: NEW ARTIFACT)
 - #4440: When a yellow light explodes, the 3x3 area centered on its explosion area will be permanently lit up. Q&E
 - #4441: If you underpay a foocubus (which includes not having any money in the first place), their chance of getting a headache is increased. This could even be implemented as a sliding scale where they are more likely to get a headache the more you underpay them by. Q&E
 - amateurhour suggestion to prevent or tune down mold growth on corpses in sokoban so that they don't block the way of you pushing boulders
