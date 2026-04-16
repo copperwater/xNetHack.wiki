@@ -112,30 +112,6 @@ These should probably wait for the Ranger quest overhaul... which is slated for
 - "recall ammo" idea, which is sitting as a spell idea in limbo, but the aspect of it about the Longbow recalling ammo upon invoke is not a bad idea
 - #3274: All arrows created by the Longbow of Diana come pre-identified so you can readily see their enchantment. (assuming Longbow isn't changed to something else)
 
-### Chest Obj Materials Differentiation
-- Material hatred for boxes is already established.
-- Metal chests of any type: cannot kick them open to break their lock (they make a "Clang!" noise, not "Thud!") and cannot force them open, or have a much higher chance of breaking your weapon when forcing them open
-- Iron chests: flavor as iron safes (look at evilhack commit 7acedb2, unnethack 3b4c665)
-  - Make iron boxes unforceable, call them 'iron safe' in objnam.c, add to wish parser as an alias for an iron large box
-  - Add stethoscope interaction for cracking - this might take a while in game time
-  - Once cracked, can lock and unlock it at will, or just loot it while locked
-  - #2883: Iron safe additions:
-    - When you crack an iron safe with a stethoscope, it sets an internal flag that indicates that you know the combination. (Opening it with opening magic won't do this.) You can open any safe you have already cracked once, without needing to crack it again.
-    - You can manually shut an iron safe with the close command.
-    - Sometimes, the Oracle will tell you the combination of the next iron safe you will try to open as a minor consultation. The next time you open a safe that you don't know the combination of, you get a message "You enter the combination the Oracle told you: X-Y-Z", and the safe opens in one turn. This is a SAVEBREAK because it requires tracking this new state.
-    - If you somehow manage to pick up and read an iron safe, it says "Croesus Safe & Lock Company, Fort Ludios".
-    - If you somehow manage to pick it up and identify it, you learn the combination.
-- Stone containers: have no locks (never generate locked, cannot be locked, not even magically), can smash them into rocks with a digging tool
-- (Maybe) crystal containers - generate locked, can only be locked and unlocked by magic.
-- Possibly, glass/crystal containers can be nearlooked to see their contents.
-- #2876: It's harder to force the lock on chests or large boxes made of metal, and increases the chance your weapon breaks. Additionally, the material of the weapon used to force the lock affects the result, if it's used to pry rather than bash:
-  - Iron and metal behave as normal.
-  - Mithril is stronger than iron, and breaks less.
-  - Copper is slightly weaker than iron, and breaks a little more often.
-  - Softer metals, such as silver and gold, break less often but tend to bend. A "bent" weapon doesn't actually become bent internally; it just loses a lot of enchantment.
-  - Wood is about as good as copper.
-  - Glass almost always breaks, and can break even if used to bash open a lock. (#3310)
-
 ### Monster AI Enhancements
 
 - Dwarves only dig to pathfind to gold/gems embedded in rock, which they implicitly know the location of. Rock moles too, except they eat them.

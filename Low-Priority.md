@@ -502,3 +502,14 @@ to limbo or the rejected bin.
 - **[Blocked by wind blast]** #2961: There is a small percentage chance that any vortex monster hit by a wind blast is dispersed and instakilled. (Air elementals are immune to this, and they're not vortices anyway.)
 - **[Blocked by monster AI improvements]** #3360: Dragons that generate at level creation time also spawn a hoard of gold beneath them, similar to how concealing monsters generate items to hide beneath. Possibly, their AI recognizes the horde as theirs and they are reluctant to stray off of it or far from it as long as there is gold there.
 - add an effect to Vlad's throne that Dooms you; main reason this is not done already is there isn't currently any effect on it that I'd want to remove and I don't want to make it a d14 roll and thereby reduce the chance of a wish per sit relative to vanilla
+- Iron safes (look at evilhack commit 7acedb2, unnethack 3b4c665) (SAVEBREAK: NEW OBJECT)
+  - Note 4/5/2026: if implemented, these will be a separate item. Iron chests are already sufficiently differentiated.
+  - Add stethoscope interaction for cracking - this might take a while in game time
+  - Once cracked, can lock and unlock it at will, or just loot it while locked
+  - #2883: Iron safe additions:
+    - When you crack an iron safe with a stethoscope, it sets an internal flag that indicates that you know the combination. (Opening it with opening magic won't do this.) You can open any safe you have already cracked once, without needing to crack it again.
+    - You can manually shut an iron safe with the close command.
+    - Sometimes, the Oracle will tell you the combination of the next iron safe you will try to open as a minor consultation. The next time you open a safe that you don't know the combination of, you get a message "You enter the combination the Oracle told you: X-Y-Z", and the safe opens in one turn. This is a SAVEBREAK because it requires tracking this new state.
+    - If you somehow manage to pick up and read an iron safe, it says "Croesus Safe & Lock Company, Fort Ludios".
+    - If you somehow manage to pick it up and identify it, you learn the combination.
+
