@@ -261,8 +261,6 @@ These should probably wait for the Ranger quest overhaul... which is slated for
   - could something be set up so that there was a minimum amount of time after untransforming where you couldn't turn again?
 - fourk hit a trap with a polearm to trigger it (094dffb)
 - transfer death drops to generate when the monster does
-- fourk make blessed containers protect contents from water damage more often (c408b1e)
-  - no 100% for blessed boh. also cursed should be 0%. maybe 0 - 1/3 - 2/3 - rn2(bcsign(obj)+2)
 - unnethack/L dilapadated armories (f7c6a87) (SAVEBREAK)
   - I feel like there was some reason this didn't make the list until I started going through unnethack commits.
 - unnethack/nephi bag of tricks enhancement patch (98587, 10069, 1a3f9)
