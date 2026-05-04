@@ -113,6 +113,7 @@ bumped into a higher priority list.
   - #3690: Rather than having a scroll of knowledge, have the Oracle sell reverse-identification as a service. This would require some cap on the amount of times to prevent you from learning every important item, perhaps 5 or 7 plus a small random factor per game.
   - #4031: You can pay the Oracle to ask what level Fort Ludios can be reached from, if you have already visited the level containing its portal. (If not, there are technical issues with how the dungeon generates preventing her from telling you.)
   - #4092: Based on some new code in 3.7 that tracks how an artifact was generated, allow the player to ask the Oracle about the existence of an artifact. The code isn't in place for her to tell you where it actually is, but she will be able to tell you whether it generated randomly, in bones, from a gift, etc. Possible messages for some of these: [more in YANI]
+  - #4982: Allow the Oracle to tell you where certain unique monsters are currently located. Internally, this works by setting a variable that represents the floor the monster was last sighted on, which gets set when you leave a level with that monster on it and the monster does not follow you. When the Oracle is asked to find a monster, the code first scans through the migrating monsters list to see if the monster is heading to a specific floor, and if it appears on the list she just tells you that level. But if it's not on the list, the code checks the last-seen variable for that monster, and if it has been set, she tells you that level. If it has not been set, you have never been on the same level with the monster and can't have encountered it yet.
 - Stat loss from abuse should not be curable. In other words, losing a point due to abuse decrements the maximum attained as well as the current.
   - Nerfing unihorn to not restore attributes has made this not worth doing for now. Revisit after further unihorn changes.
 - unnethack muddy swamps (8d065)
@@ -217,3 +218,6 @@ bumped into a higher priority list.
   - Hezrou.
   - Some smallish chance every turn you are in a cockatrice nest.
   - Most of these increased sources of nausea should be subjected to some sort of (low-chance) Constitution saving throw so that characters with better Constitution have an advantage.
+- #4399: Some mechanic (maybe involving forges?) that consumes valuable gems to add enchantment to weapons or rings, because gems tend to become useless at a fairly early point in the game.
+  - (and this is sort of an unclear idea and would also become useless, I'd prefer something involving magic)
+- #4983: Vary the list of prayer boons by alignment. For instance: <more>

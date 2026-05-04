@@ -15,10 +15,9 @@ to limbo or the rejected bin.
   - most of these would work better if the penalties were kept for neutrals. Not that there are a lot of neutral knights or samurai going around anyway.
 - unnethack curse item recursing into containers (622bf)
 - refactor struct artifact to hold its material rather than doing it in do_name.c (SAVEBREAK)
-- fumble/stumble split (SAVEBREAK, new property)
-- True pacifist - never directly harm a monster (SAVEBREAK)
+- fumble/stumble split (SAVEBREAK: NEW PROPERTY)
+- True pacifist - never directly harm a monster (SAVEBREAK: NEW CONDUCT)
 - occasionally a live werecreature gets placed behind iron bars, not a dead one
-- boulders sliding on ice
 - eating rust monster as iron golem instakills you
 - more door traps: trap that closes+locks all doors in the room, iron bars created on any empty doorway, on deep enough levels doors can be replaced with iron bars
 - A monster that finds itself wearing gear it hates (by polymorph?) should immediately try to divest itself of those things.
@@ -512,4 +511,114 @@ to limbo or the rejected bin.
     - Sometimes, the Oracle will tell you the combination of the next iron safe you will try to open as a minor consultation. The next time you open a safe that you don't know the combination of, you get a message "You enter the combination the Oracle told you: X-Y-Z", and the safe opens in one turn. This is a SAVEBREAK because it requires tracking this new state.
     - If you somehow manage to pick up and read an iron safe, it says "Croesus Safe & Lock Company, Fort Ludios".
     - If you somehow manage to pick it up and identify it, you learn the combination.
-
+- Genericized system for a monster temporary effect to time out. Simplest implementation is to have a short (the timer ticking down to 0) and a uchar (enum into what happens when it ticks to 0). This could be to poof into nonexistence, untame, go hostile, lose intrinsic, etc. (Withering could be folded in, if there is more than 1 timer on struct monst.) (SAVEBREAK: MONSTER INTERNALS)
+- amulet of doom: frequently cursed amulet that inflicts Doomed (SAVEBREAK: NEW OBJECT)
+- evilhack gnomes/eggs feature - more fleshed out version of my old patch
+- #4263: Magic bookshelf dungeon feature, which is heavily inspired by and is functionally similar to the TNNT swap chest, but only involves spellbooks instead of all items (and is not itself an object). <more> (SAVEBREAK: NEW TERRAIN)
+- #4309: In the options menu, the player can select something which forces a reload of all non-birth options from the config file, in order to refresh annoying options which are saved with the game and do not pick up on when someone fixes them in their config file.
+  - tentatively. if this is feasible to do without too much work
+- #4260: Sometimes, if there is space and there is no intersection with another corridor, a closet will extend 2 more spaces back (for a total length of 3). The middle space will be a secret corridor (or sometimes plain stone), and the second space will be a regular corridor with a chest with random contents.
+  - Making this not intersect with other corridors will be tricky, and might be blocked by a proper join() refactor.
+- #4261: A "repulsion" intrinsic. This prevents monsters that fail a resistance check from moving next to you (specifically, where they believe is next to you) on their turn by making their AI consider it an invalid position. However, if you are in melee range, it does not make them step away from you or refuse to fight you, nor does it prevent them from making ranged attacks. <more> (SAVEBREAK: NEW INTRINSIC)
+  - See also ideas for a "sanctuary" spell or intrinsic.
+- #4268: Water elementals' HP (and Pw, if applicable) regeneration is boosted when they are on a water-containing space such as a moat or a fountain. Possibly, they can also suck up the water to regain a large quantity of hit points at once, which removes the water terrain if it is expendable (a fountain or pool or puddle of shallow water will dry up). <more>
+  - Be cautious about 3.7 buffs to home-plane elementals; sufficient regeneration of perhaps 5/turn may make them nigh unkillable.
+- #4282: You can apply or invoke the Master Key of Thievery to an iron chain you are shackled to, which unlocks it and unpunishes you. Possibly, if your god is smiting you while you have the Key, they will avoid choosing punishment since you can easily escape from it.
+- #4294: All foocubi should pick up rings of adornment that they happen to find on the ground. Incubi should be capable of putting on your finger a ring of adornment *they* are carrying. <more>
+- #4317: Make enchantments on launchers relevant without making them overpowered by adding their enchantment to damage (because projectiles already add their enchantment to damage): the enchantment determines the likelihood of getting +1 to multishot, unaffected by role or skill. This chance is given as either enchantment/(enchantment + 1), or enchantment/8. <more>
+  - mainly because it's not clear an unskilled user with a high enchanted launcher should know to nock 2 arrows or sling stones whatever. but this may be a meaningless flavor abstraction that isn't worth respecting
+- #4320: Any randomly generated large box in the dungeon may become named "Pandora's Box". It works like Schroedinger's Box in that it's a normal non-artifact box which is never trapped, and the special behavior when it's opened is to spawn a bunch of nasty monsters around the player and subtract 2 Luck (and interrupt the normal box-opening process). However, there is something good for the player inside.
+  - merge this with the other Pandora's Box idea to change gameplay mechanics but keep the non-artifactness generation of this idea
+  - good thing inside: artifact named Hope?
+  - while not being an artifact, it should probably still respect the artif mksobj flag being false
+- #104: There should be some circumstance in which keys break, in order to solve the problem where you only ever need 1 key in the whole game. Perhaps a cursed key would have a chance of breaking when you try to use it. <more>
+  - the "cursed keys occasionally break" idea, if this is not already there, maybe roll into the "cursed credit card may slip through the lock" idea
+- #4326: Rings of regeneration should drain your Pw instead of your nutrition. When you're at 0Pw, you stop regenerating.
+- #4333: Gas spore explosions should knock back any creature caught in them.
+- #4339: Dipping a corpse into a potion of polymorph "keys" the potion to that specific monster type: if it is used to polymorph the player or a monster, they will be turned into the same monster type as the corpse used. The corpse and potion are not consumed by being dipped. <more>
+  - use corpsenm for this
+- #4355: Exempt the healing-potion-on-Pestilence interaction from doing a roll versus monster MR, because in practice his MR is so high that it means healing potions are useless.
+- #4357: Occasionally, maybe 1% of the time a monster spawns during normal gameplay (not during level creation), select a random stair on the map as its spawning location, even if the player can see those stairs. This makes it appear like the monster is arriving from off-level. <more>
+  - The "a monster suddenly appears close by!" message should be changed to indicate this.
+- #836: You can convince peaceful intelligent monsters to join your cause (taming them) by chatting with them. The outcome depends on several factors: your respective alignments (lawfuls have a very hard time recruiting chaotic monsters), respective levels, respective races, your Charisma (which should be a large factor), and possibly others. Failing might turn the monster hostile, or do nothing. You only get one attempt per monster; if they don't want to join you, trying again will never work. More complex behavior could possibly be implemented with the monster demanding something from you or making you do something before they will follow you. E.g. "I'll only join you for 100 zorkmids," or "Bring me the helms of three goblins to prove your worth!" <more>
+  - probably SAVEBREAK for the "never again" flag
+- #4454: Add special "reduced" effects for the diluted potion of polymorph. <more>
+- #4461: Lawful-aligned characters should feel guilty and incur an alignment record penalty in addition to the normal Luck penalty when they cheat in Sokoban.
+- #4457: Eating a wraith's brain when polymorphed into a mind flayer should give you some experience points. Q&E
+- #4481: When an Angel or Archon spawns, the area in a light radius of 2 centered on its starting spot becomes permanently lit up. Q&E
+- #4506: You should be able to #tip potions onto your own square or onto an adjacent square. When tipped, it causes vapor effects to all monsters in the 3x3 area around that square, including yourself, and also causes "potion on skin" effects to the monster it was tipped onto. Some potions may not have such an effect beyond their vapors, but ones like polymorph, acid, and healing ought to. <more>
+  - paxed says this is on his own todo list
+- #4509: Wielding Stormbringer cuts the failure rate of the drain life spell, and only that spell, in half. Q&E
+- #4550: Give a paranoid confirmation prompt when the player is levitating or flying over a liquid and attempts to remove an item that would result in them losing that levitation or flying and falling in.
+- #4541: If you are wearing crystal plate mail over a shirt, you can still read the shirt, because the mail is transparent. Q&E
+  - also do this for any glass body armor
+- #4559: You can use a wielded saber to parry attacks from other monsters made with bladed weapons. There are a few proposals for how this would work: <more>
+- #4565: New role based on a "loup du noir" archetype, possibly called the Lycanthrope - you start with a pelt, a new sort of cloak-slot armor that polymorphs you into a specific type of monster when you wear it. You also are inflicted with some sort of delayed lycanthropy - you won't randomly polymorph into a monster like with standard lycanthropy, but after not using a pelt for a while, you do start feeling the urge to put one on, and if you still refuse, you are eventually compelled to put one on. (It isn't specified what happens if you get rid of your pelt(s) by the time you would be compelled to wear one; possibly you just die from insanity, or else the addiction is implemented in some other way like continuous worsening HP damage.) <more>
+- #4578: Aligned priests that have cursed gear can cast remove curse on themselves to get rid of the curse. It would be one of their clerical spells that can be cast when idle, such as healing. Possibly only if they have a spellbook of remove curse in their inventory.
+- #4587: Spiked pits should sometimes have spikes made of other materials besides iron, such as silver (to affect silver haters), glass (for higher damage), and copper.
+- #4596: The spells of healing and extra healing are not useful past the mid-game, so make them heal more HP if you cast them at skill levels beyond Basic.
+  - could possibly prioritize this for Healer quest redesign
+- #4616: Free action should prevent monsters from grabbing or sticking to you.
+- #4618: Having an angry god should make monsters of higher difficulty generate, so that you aren't stuck delving deeper into the dungeon in the hopes of finding an altar where sufficiently strong monsters to pacify the god will generate.
+- #4619: Add a themed room that contains an engraving explaining a random one of the game's predefined alchemy recipes, and possibly one of the potion ingredients. The idea of this is to provide unspoiled players (or spoiled players who are out of date on alchemy changes) with an in-game means of learning the recipes.
+  - note: ais523 might do this first
+- #4625: Searching (whether manually requested via the "s" command or automatic from the intrinsic) should automatically search any chests or large boxes on your current square for traps in addition to searching the 8 squares around you.
+  - or implementation could be 's' command while standing over box does the "check it for traps?" prompt
+- #4631: Rogues should have exclusive access to an "assassin" combat skill: putting points in this skill makes poisoned weapons deal more damage and poison their targets more frequently.
+- #4641: Make it impossible for worthless glass to generate in the Castle gem storeroom. Additionally, 10% of the time, have the storeroom generate entirely random gray stones, and 10% of the time that happens (overall 1%), the gray stones are all of the same type.
+  - may require a nh.valuable_gem() function exposed to lua
+- #4662: There should be a "black glow" message for when items get cursed by a fountain (either by quaffing or dipping). Q&E
+- #4677: The spell of light has an advanced form that makes you a light source for some temporary length of time, flavored as summoning an incorporeal globe of light that follows you around.
+  - compare to see if any other prioritized idea for advanced spell of light conflicts with this
+- #4699: An identification-less conduct - you are prohibited from identifying any items. There are three possible implementations of this, in ascending order of strictness: <more> (SAVEBREAK: NEW CONDUCT)
+  - option 1
+- #4720: When a mimic generates on a dungeon feature, they currently choose a random feature to mimic. They should instead always choose the feature on their square.
+- #4740: When a monster drinks a cursed potion of invisibility and you feel aggravated at it, you should additionally gain detection of that specific monster for some time (or just permanently, since monster invisibility doesn't wear off).
+  - if this is feasible to do
+- #4743: Werebane slows or stops the HP regeneration of monsters it hits. (Most monsters regenerate HP pretty slowly, but it could be nice on ones that regenerate 1 HP per turn.) (SAVEBREAK: NEW MON FIELDS, NEW PROPERTY)
+- #4751: gehennom shopping idea, specifically about buying items off a devil <more>
+- #4757: After you get the Amulet of Yendor, priests of Moloch turn hostile or always generate hostile. (This would mainly affect the one in the Valley of the Dead, and ones on Astral, since there are no peaceful priests in the Sanctum.)
+- #4768: If you zap locking or wizard lock at an open doorway containing a boulder, it should rebuild a wall in that space.
+- #4795: If a beam from a wand of opening (but not the spell of knock) hits a wall, it will open any doors within 2 squares of the wall spot it hit, including secret doors if there are any.
+- #4805: Valkyries should be able to guarantee Mjollnir auto-returns safely (with no chance of hitting you) either by being piously aligned or having maximum Luck.
+- #4807: Knights should be given a tame ki-rin from their god when they get crowned. Possibly only if they have enhanced their riding skill; a knight who hasn't enhanced it probably wants some other gift. Since ki-rin are lawful, a knight who has converted to some other alignment and is being crowned by a non-lawful god probably should not be granted one.
+- #4839: A new mimic-class monster that can imitate an object (such as a scroll, potion, or wand) so deeply that it actually exists as that object, and you can pick it up and move it around without it revealing itself. It will only reveal itself, which destroys the object and creates the monster in its place, when you or some other monster attempts to use it (or possibly when it would stack with some other object, because an object that is a mimic clearly should not stack with regular objects). <more> (SAVEBREAK: NEW MONSTER)
+  - would be an interesting exercise if nothing else
+- #4840: Mimics should try to impersonate containers more frequently than they do. Have a special case that generates a mimic in each room with very low probability per room; if a mimic does generate it will always imitate a chest or large box. Only happens on levels where the mimic being generated is within its ordinary level difficulty range.
+- #4888: Fall damage from falling through a trap door or hole should be significantly reduced if you happen to land on grass.
+- #4940: Pets should never hide, whether that's on the ceiling, under an object, in water, whatever.
+- #4948: Spell of dimension door, a level 2 or 3 escape spell that is intended as a weaker version of teleport away: it randomly teleports you, possibly suppressing your teleport control, and if you do successfully teleport, two bidirectional teleport traps are created on your starting and ending position. The traps last only a few turns before disappearing, but monsters will be able to follow you through it until then. (SAVEBREAK: NEW SPELL)
+- #4959: Shattering a luckstone (presumably by rubbing it on a cursed touchstone, which should currently be the only way to bring this about) should bring seven years of bad luck, represented in-game by setting luck to -10.
+  - although penalty should probably be less severe given that the actual "7 years" penalty for breaking a mirror is just -2. So this should also be -2.
+- #4987: Picking up objects manually should be a free, repeatable action. This is because autopickup is a free action, so it is optimal and tedious (but relevant if you are trying for a low-turncount game) to look at what's on the square you're about to move to, go into the options menu and adjust pickup_types and autopickup exceptions so you will pick up the things you want on that square, and repeat constantly every time you would have used the manual pickup command. <more>
+- #5037: Implement antimagic fields as a region. They are a static, possibly invisible region inside which magical effects cannot function, including all of the following effects: <more>
+  - this will probably be complex and tricky to get right. check crecellehack implementation?
+- #5077: The menu for putting items into containers should mention which container you are putting items into rather than just saying "Put in what?" because in cases where you are trying to put bag-of-holding-dangerous items into a stash chest, you want to be really sure you are putting them into the chest. Q&E QOL
+- #5086: Casting knock at a tree should behave as though you kicked the tree. Not specified whether a wand of opening should also do this, since it doesn't have "knock" in the name. <more>
+  - striking not knock
+- #5100: You should be able to throw food at Watch members to pacify them, since they regularly complain that "The food's not fit for Orcs!" The odds of pacification could increase with increased nutrition of the food (making food rations effective), increased quality of the food (making e.g. candy bars effective and possibly a 0% chance of pacification for corpses or any food that is "bland"), or some combination of the two.
+- #5127: There should be a Dexterity saving throw against taking fall damage when you fall through a hole or trap door and land on a different floor.
+  - perhaps Dex%?
+- #5134: You should be able to wield a spellbook when you get crowned to either unrestrict its spell skill if you were restricted in it (the same as it works for weapons), or raise your role's skill cap in its spell skill by one level, to a maximum of Expert.
+- #5135: In order to preserve role differentiation via different skill distributions, gifted artifacts shouldn't unrestrict their weapon's skill; the only way to unrestrict a skill should be crowning. To compensate, your god will somewhat favor giving you artifacts you aren't restricted in.
+- #5138: Cap all roles' skill for clubs at Basic. There is no such thing as being skilled in a weapon whose essential use is "swing at opponent hard".
+  - (... except for cavemen)
+- #5145: Spell of sunray, a level 7 attack or evocation spell that effectively focuses the power of the sun on its target (despite being in a dungeon), dealing either very powerful fire damage or simply instantly disintegrating the target. (A compromise could be powerful fire damage in most cases, with the target disintegrated if it reduces their HP to 0, but with undead always being disintegrated). <more> (SAVEBREAK: NEW SPELL)
+- #5153: Make untrapping deterministic based on a hash of the object ID (for containers) or xyz coordinates (for doors), so that you only ever need to search for traps once and there is no benefit to repeating the command. <more>
+- #5188: Saddlebags: kind of a fusion between a saddle and a container, which allow you to transport more items around than you can carry yourself. The saddlebags can be applied to any pet which can ordinarily be saddled, occupying the same slot. A pet wearing one can be directionally looted, which moves items in and out of the container. Possibly, they cannot be used to hold any bulky items, and there may be a cap on the overall weight they can contain, determined by the pet's carrying capacity. <more> (SAVEBREAK: NEW OBJECT)
+- #5191: Hermit: an always-generated-peaceful, sessile human monster. Possibly only one can generate per game. He or she collects books and will ask for books when chatted to. In exchange for each book, they dispense a rumor which is false if the book was cursed and true otherwise. <more> (SAVEBREAK: NEW MONSTER)
+- #5193: Several potential additions for the clerical spell school: <more> (SAVEBREAK: NEW SPELLS)
+  - could save for Priest quest redesign
+- #187: Closets that are accessible via a secret door should have a small chance of containing a monster on level generation.
+- #358: Add some orc corpses in Orctown, because they probably didn't defeat the entire town without any losses.
+- #4570: You can tip a potion of levitation onto the ground, which in addition to its normal vapor effects, causes any objects buried there to float to the surface. <more>
+- #4760: Gigantic monsters such as dragons cannot be crushed by a drawbridge. They will take a fair amount of damage, but it will destroy the drawbridge instead of them.
+- #4951: Objects that you kick loose from being embedded in a wall should actually hit the floor, which means that non-gem glass objects should break.
+  - eligible for vanilla patch
+- #4973: When a container explodes due to a trap, its contents should be scattered around similar to how an exploded bag of holding scatters its contents.
+- #5079: All the Bane artifacts should have the same invoke power: it powers up the weapon, causing it to instakill the next monster it hits that its bane effect applies to.
+  - check if any banes currently have an invoke
+- #5162: If you are polymorphed into something that is not omnivorous, you should be affected by those dietary restrictions - for instance, if you are polymorphed into a herbivorous horse, you should only be capable of eating non-meat food; if you are polymorphed into an obligate carnivore like a tiger, you should only be capable of eating meat; and if you are polymorphed into an inediate form, you not only don't need to eat, you can't. <more>
+  - only the bit about inability to eat in inediate form
+- #5175: Sharply reduce the chance of thrown potions (and only potions) missing monsters, in order to make throwing them a more viable strategy; currently most thrown potions miss and shatter at the target monster's feet.
+- #4842: Add another divine smite in the form of inflicting some duration of temporary intrinsic hunger. It's a nice counterpart to your god filling your stomach when you pray (which is inaccessible if you get smited with hunger, since the god has to be angry). <more>

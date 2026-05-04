@@ -1,3 +1,5 @@
+TODO: place gas cloud proposals in consolidation zone
+
 This list consists of ideas that at some point were classified as "yes, I want
 to have that in xNetHack" and for which there are no known blockers. It does not
 guarantee that any particular idea here will get implemented.
@@ -7,7 +9,7 @@ picked up into a new version than ideas near the bottom.
 
 ## Consolidation Zone
 
-### Ranger Quest Overhaul (10.0) Related
+### Ranger Quest Overhaul (xnh 10.0) Related
 - rangers start with all types of launchers and ammo identified
 - Rangers can ride without a saddle but this treats it as if they were a skill level lower. Unskilled is still treated as unskilled.
   - They also train riding much more slowly if riding without a saddle.
@@ -19,6 +21,10 @@ picked up into a new version than ideas near the bottom.
 - #2536: Allow human Rangers to play as lawful. (Note: this will involve changing the Quest text a bit so that it doesn't refer to lawful as the enemy.)
 - #2565: Rangers have a special bonus towards searching for pits.
 - #2256: Rangers have a significantly better chance than other roles at untrapping beartraps (perhaps even just 100%).
+- #4501: Rangers have a lower chance of triggering a trap they created themselves, since they are supposed to be pretty experienced in laying traps for creatures and not triggering them.
+  - this was specifically a suggestion for xnh enhancement to making traps usable for Ran
+- #4710: Gently discourage Rangers from heavily using daggers by limiting them to Basic skill in dagger.
+- #4271: Make hunting the wumpus into an actual step in the progression of the Ranger quest, rather than just having a level inspired by it. For instance, the wumpus that appears in the quest is much more powerful and can kill the player in one hit, and must be slain in order to progress beyond its level (even if the justification is as flimsy as "It isn't safe to proceed while the threat of the Wumpus remains").
 
 ### Themed Rooms Checklist
 
@@ -50,6 +56,10 @@ New themed room ideas go here.
 - "xnh" letter shape room
 - room consisting of two mostly disconnected but connected at one corner squares, in both possible flip states, like Angular Isles. random fill.
 - stone circle room: minimum width and height for eligibility, contains a ragged circle of boulders (using a selection.circle to make a ring)
+- Add a way to make special rooms in lua files not leave an unfilled row by their door; employ this in the beehives themed room (not a savebreak, just needs another needfill value)
+  - this may be possible by making the rooms an irregular region, like how Sokoban zoo works
+- #4572: Add a themed room commemorating the long-lived tactic of pudding farming. It has the following properties: <more>
+  - NO player monster, at most a corpse
 
 ### The Great Restore Ability Potion Buffs Patch
 - #2645: If you are only getting one attribute restored from a potion of restore ability, it selects the one that is the most points below its former maximum, rather than picking randomly. Or else you just get to pick the stat you are restoring.
@@ -117,6 +127,13 @@ ARTIFACT by default.
 - #3432: Minor artifact ring of regeneration whose main ability is not making you hunger any faster than normal while wearing it.
 - #4437: Artifact suit of armor (type is unspecified, perhaps a ring mail or chain mail) that is unaligned and operates like magic armor in the Legend of Zelda. When worn, it drains your gold at a constant rate, and when you take damage, you lose a somewhat randomized amount of gold, in exchange for partially or completely negating the damage. Gold is consumed at some rate higher than 1 per turn, and it is lost for damage at some rate higher than 1 per hit point. If you have no gold while wearing it, you become either very slow or very encumbered. Croesus may occasionally generate wearing this armor, along with some gold to supply it. Otherwise it generates like any unaligned artifact.
 - possible artifact "The Rod of Concealment" that takes the orb of detection's invoke-for-invis power. Is a wand of make invisible.
+- #4500: Chaotic artifact weapon that has a 10 or 20 percent chance of randomly teleporting its target somewhere else on the level, assuming the level isn't non-teleport. Possibly, enchanting it increases the chance of the teleport happening.
+  - don't do the part about enchanting.
+- #4784: New artifact with an invoke power of identification, which is interesting because it is useful in the early game and gets less important later on. <more> (SAVEBREAK: NEW ARTIFACT)
+  - pair of lenses?
+- #4804: Add an artifact spear of Odin that grants flying when wielded, and replaces Mjollnir as the first sacrifice gift for Valkyries. This is intended to give them a reason to use their starting spear and reduce the inevitability of Excalibur, while being flavorful towards both Odin with the spear, and towards Valkyries with their mythological power of flight.
+  - "Spear of the Sky"? "Spear of Tyr"? (odin is not a sky god, tyr is)
+- #5001: Artifact piece of armor (the exact slot is unspecified) which, when worn, ensures you have at minimum 10 points of AC. So for instance, if the artifact's base type grants 1 AC, and it's +0 and you wear only it, your AC is 0. If you put on 9 AC more worth of armor, your AC will still be 0. But if you subsequently put on 1 additional AC worth of armor so you have 11 total points, your AC will become -1 and the artifact will have no further effect. <more> (SAVEBREAK: NEW ARTIFACT)
 
 ### Longbow of Diana buffs
 
@@ -126,6 +143,10 @@ These should probably wait for the Ranger quest overhaul... which is slated for
 - #2933: Invoking the Longbow of Diana gives you light arrows. These are a special object, weightless, created with the same enchantment as the Longbow, but attempting to enchant them further will fail (maybe making the enchanted arrows evaporate). If they leave your inventory for any reason, they will vanish. As a weapon, they are very powerful (to the point of probably instakilling most weaker monsters they hit). To prevent the player stockpiling them, the invoke effect will only top up the amount of them in your inventory to 5. When a light arrow strikes a target or falls to the ground (and vanishes in the process), it permanently lights up the surrounding area. (SAVEBREAK, NEW TILE)
 - "recall ammo" idea, which is sitting as a spell idea in limbo, but the aspect of it about the Longbow recalling ammo upon invoke is not a bad idea
 - #3274: All arrows created by the Longbow of Diana come pre-identified so you can readily see their enchantment. (assuming Longbow isn't changed to something else)
+- dnh longbow of diana gives +1 multishot or +2 if ranger
+- #5102: The Longbow of Diana should create arrows on-the-fly as a passive effect when it is fired, rather than creating a stock of +0 arrows as an invoke ability. The arrows could be ordinary arrows with an enchantment equal to the Longbow's, but it's probably more interesting to clone arrows from your quiver (assuming the thing you have quivered is suitable to be fired from a bow), as this lets you keep multishot bonuses from using same-race ammo or use silver arrows and preserves the incentive to have well-enchanted ammo. Cloned arrows should always be destroyed when they hit the ground, so you can't use it to create hundreds of highly-enchanted arrows. <more>
+- #4015: Make the Longbow of Diana able to change shape between the different types of launchers (bow, crossbow, sling), either by invoking it or simply by applying it. This allows Rangers to play with whatever type of ranged combat style they prefer, and allows gnomish Rangers to use a crossbow without being coerced into switching to bow later.
+- #4950: The Longbow of Diana should put a floor on the amount of multishot arrows fired from it, so you always get a good multishot. The floor should maybe even just be set to the maximum possible multishot you can achieve.
 
 ### Monster AI Enhancements
 
@@ -133,7 +154,6 @@ These should probably wait for the Ranger quest overhaul... which is slated for
 - #1818: G-class monsters will pick up tools if they wander onto them. (They won't specifically seek them out and pathfind to them though).
 - zombies forego regular pathfinding, always pathing in a straight line towards whatever their goal is
 - soldiers avoid swarming into a choke point one by one
-- #630: The ability to chat with intelligent pets and give them basic strategy directives, such as what type of attack they should be favoring.
 - #663: Augment the stealth system by adding a monster AI attribute representing "hasn't sensed you yet, or has lost sense of you". Also allow players to take a deliberate action to conceal themselves. This would allow for players to hide in (or flee into) a corner or closet and allow a monster to pass them by, then get the jump on them afterward (perhaps in the form of a bonus for attacking an unsuspecting monster). Some monsters should ideally be able to conceal themselves as well, perhaps even by casting illusions that make a door appear as a wall or something to the hero, until discovered.
 - #860: Monster hallucination, if implemented as a status, should be rather stronger than confusion: when confused, monsters can still see what the other monsters around them are, but when hallucinating they ought to see the same random monsters as the player does, and lash out at any of them.
   - #1815: Allow monsters to hallucinate (mostly from the same sources that cause the player to hallucinate, e.g. exploding black light). Hallucinating monsters will, after choosing a target, usually attack it refuse to attack it 90% of the time (because it sees it as a fellow hostile monster). They also will not pathfind to items on the floor because they cannot see them clearly.
@@ -169,6 +189,13 @@ These should probably wait for the Ranger quest overhaul... which is slated for
   - Wolf pack: the monster of the class with the highest level, or failing that the highest max HP, "leads" the pack, and all other members key in on this leader and follow it. This means if you get the leader to flee, the rest of the pack will flee as well.
   - The Yendorian Army can form a phalanx, which is an ordered rectangle of soldiers. Will stick to wide open areas, try to stay out of the range of ranged attacks until they can swarm around you. Enemies forming a phalanx could receive to-hit and AC boosts.
 - #3960: "Leaders" of a group of monsters (loosely defined as a M2_LORD or M2_PRINCE monster, when several monsters of the same monster class are nearby) will try to put the group between them and the player. The presence of a leader could also buff the strategy or intelligence of the group it is in.
+- #4274: If a monster that is capable of summoning nasties has successfully rolled to avert conflict, it will avoid summoning nasties for a little while if conflict remains active (even if it succumbs to conflict itself later on).
+- #4595: Golems will either pick up or consume objects made of their material.
+  - pick up, not absorb
+
+#### Pet enhancements
+- #630: The ability to chat with intelligent pets and give them basic strategy directives, such as what type of attack they should be favoring.
+- #4925: There should be a way to command your pets to leave a specific item on the floor alone so they stop picking it up. Possibly if the item is a treat, they will not obey this command, or will only obey if they are sufficiently tame.
 
 ### Player fear system
 
@@ -240,6 +267,7 @@ These should probably wait for the Ranger quest overhaul... which is slated for
 - fourk provide experience for completing (each level of?) sokoban (6b4a427)
 - flying objects pass through concealed, incorporeal, or submerged monsters: look at evilhack's code for things passing through ghosts harmlessly (do as vanilla patch?)
 - Show sell price IDs for player-owned items in a shop.
+- #4624: Corridor generation should sometimes prioritize connecting a room to an existing corridor which connects two other rooms, instead of always having to terminate at a room and ignoring corridors that already exist. This would reduce or eliminate "wide corridors" in dungeon levels formed by two nearly parallel corridors generating on top of each other, and promote more interesting level shapes where corridors have neat 3 or 4-way intersections.
 - fourk make cornuthaum act as helm of brilliance in addition to its wizcha effect (cd53673)
 - fourk stormbringer makes EVERYTHING attack you (b71d093) (SAVEBREAK)
     - replace "Stormprone" with discord, so it's not necessarily tied to Stormbringer.
@@ -247,6 +275,8 @@ These should probably wait for the Ranger quest overhaul... which is slated for
     - Tried implementing this once. Didn't go well.
     - Different strategy: when you enter the planes, go through and clear all genocided flags? (extinct was always intended to work). then simply suppress further genocides if In_endgame.
 - q and u pets eat grass and gain some nutrition by doing so
+- #4669: Various proposals for things to happen on St. Patrick's Day: <more>
+  - not the gems bit though
 - fourk hallucinatory combat (9408096)
   - halluhitverbs should be defined once and converted to third person on the fly (there is probably a function for this), not defined twice
   - watch out for potential bugs! why is the Hallucination case returning before could_seduce check?
@@ -285,8 +315,6 @@ These should probably wait for the Ranger quest overhaul... which is slated for
 - make digging ray dig a pit only when there are buried items
 - evilhack magic traps can cause hallucination
   - would rather have a hallu gas trap (SAVEBREAK)
-- Add a way to make special rooms in lua files not leave an unfilled row by their door; employ this in the beehives themed room (not a savebreak, just needs another needfill value)
-  - this may be possible by making the rooms an irregular region, like how Sokoban zoo works
 - unnethack double strength bonus for bimanual wep (68458)
   - not planning to take the part where 25 > 18/**
 - unnethack auto ID rings dropped into sink (12d22)
@@ -402,7 +430,6 @@ These should probably wait for the Ranger quest overhaul... which is slated for
 - rebalance ink costs for scrolls a la SLASH'EM
   - lift enchant armor, enchant weapon to 20 tier or 24 (slash'em amt). maybe lift charging? charging is fairly rare already, so probably not. no need to lift stinking cloud. drop scare monster to 14 tier.
 - Picking up a used scroll of scare monster even if blessed has a 50% chance of destroying it.
-- pet summaries in dumplog, show hp/hpmax, level, species, name, items, maybe hunger status and a general description of tameness (VANILLA PATCH)
 - merge /oEnlg into /oProbing, probing grants enlg when self zapped
 - Make scare monster not work in the Planes.
 - Killer bees do not show up on warning, which feels wrong; they should be at least a 1. Warning should account for difficulty rather than level. Possibly, warning level 0 should be shown too, as in GruntHack. This should perhaps become a vanilla patch.
@@ -512,7 +539,7 @@ These should probably wait for the Ranger quest overhaul... which is slated for
 - #689: Instead of a mslow flag in the monst struct, use a signed char called "speedbon" which represents the amount of speed offset that the monster should have from its normal speed. This allows for more nuanced speed mechanics, like zapping a wand of speed monster or slow monster multiple times and having the effects stack.
 - #691: Healing potions don't give you different HP maximum increases depending on their beatitude any more. Instead, if they would have taken you above your maximum, your HP maximum is increased by that amount, to a maximum of +1 (healing) / +2 (extra healing) / +4 (full healing).
 - #702: Give a Sokoban penalty for destroying a boulder by polymorph shudder (or polymorphing it in any way, really, since turning it into anything else removes it from the map).
-- #711: Smoke cloud monster (black v), has a mild fire damage attack and a suffocating engulf smoke attack. Generates in fiery areas. (SAVEBREAK, TILE)
+- #711: Smoke cloud monster (black v), has a mild fire damage attack and a suffocating engulf smoke attack. Generates in fiery areas. (SAVEBREAK, NEW TILE)
 - unnethack poison resistant monsters don't cough (b7de4)
 - Shambling horrors, except implemented with a mextra struct that controls their attacks and stats, so they vary from monster to monster rather than all being the same game-wide and their stats persist in a save. (SAVEBREAK, NEW TILE)
 - #735: Attacking in melee with an unsuitable weapon like a launcher should negate the player's Str bonus or monster's weapon attack bonus.
@@ -609,6 +636,8 @@ These should probably wait for the Ranger quest overhaul... which is slated for
   - spl wind dragon? evilhack punching giants? note that the knockback stuff described here will be implemented in 7.0 by whirlwind trap
 - #1657: Nazguls' sleep gas acts as a beam, not a ray, and therefore cannot be reflected.
   - I think the simplest way is to make sleep rays like poison gas rays in that they create regions of sleep cloud. (So orange dragons would get this too.) Involves a region refactor.
+  - An important detail is the cloud should appear on the space the beam reflected from. If it just bounces off, you'll never be affected.
+  - #4913: Nazgul should exhale actual clouds of sleep gas that cover an area, rather than a reflectable ray of sleep.
 - #1662: Sandestins, when they can see the player, examine the player's worn equipment and try to shapechange into something that the player appears to be vulnerable to. (Malevolent shapeshifter ai is cool, and doesn't involve the headache of movement other ai changes need, thus it's not necessary to fold into other AI overhaul stuff)
 - #1682: Rock piercers instakill stone golems, glass piercers instakill glass golems and iron piercers instakill iron golems.
 - #1684: Purple worms eat corpses in 1 turn, because they can eat the monster in 1 turn so why not the corpse?
@@ -777,7 +806,7 @@ These should probably wait for the Ranger quest overhaul... which is slated for
 - #2596: Give violet fungi a hallucination-inducing touch attack. This either replaces or adds to their existing weak physical damage attack.
 - #2599: Occasionally, when generating a level 6+ spellbook, set its opoisoned flag to true. You get "The book was coated in contact poison!" not as a random spellbook reading failure effect, but when you try to read a book whose opoisoned is set to true. Triggering the contact poison usually (but not always) clears the opoisoned flag, so it won't be poisoned if you try to read it again. Dipping a poisoned spellbook in any healing potion will neutralize the poison and use up the potion. Possibly, dipping it in a potion of sickness will poison the book, though this would be useless unless monsters read spellbooks.
   - This now needs a new level 6 failure effect
-- #2603: If both of your hands are occupied, you cannot multishoot thrown ammo (e.g. darts, shuriken, daggers). You can still multishoot if you're firing ammo from a launcher. Additionally, Multishot cap is halved if you are wielding something in your main hand other than the requisite launcher for what you're trying to multishoot, regardless of if your other hand is free.
+- #2603: If both of your hands are occupied, you cannot multishoot thrown ammo (e.g. darts, shuriken, daggers). You can still multishoot if you're firing ammo from a launcher. Additionally, multishot cap is halved if you are wielding something in your main hand other than the requisite launcher for what you're trying to multishoot, regardless of if your other hand is free.
 - Gold donated to a priest instantly and silently vanishes, so it can't be recouped by killing the priest.
 - #2629: Glowworms, a w monster that emits light in a radius of 1. Possibly, when disturbed they suddenly flare up in a blaze of light, blinding creatures nearby and increasing their light source to a wider radius temporarily.
 - #2640: Add a new type of eye with a hallucination-inducing active gaze attack. It could be called "psychedelic eye". (SAVEBREAK, NEW TILE)
@@ -838,7 +867,6 @@ These should probably wait for the Ranger quest overhaul... which is slated for
   - Wood is about as good as copper.
   - Glass almost always breaks, and can break even if used to bash open a lock.
 - #2877: Giants (including player) don't get stuck in pits. They can step out without wasting any time on the space.
-- When a smoky potion shatters, create a big non-poisonous zero-damage gas cloud on its space.
 - #2906: Track the amount of Luck increase you have had from a unicorn. If you steal gems from such a unicorn or kill a unicorn you have gotten Luck from, immediately revert that Luck increase. (SAVEBREAK)
 - #2854: When a monster and a gas cloud are on the same space, and you are adjacent to that space and non-blind, the game should render the monster rather than the cloud.
 - #2855: Giants occasionally generate with a rusty or very rusty two-handed sword or battle-axe, rather than a boulder to throw.
@@ -967,6 +995,7 @@ These should probably wait for the Ranger quest overhaul... which is slated for
 - grunthack feature in which a death is formatted as e.g. "uruk-hai's orcish arrow" rather than just "orcish arrow"
 - consider a version of fourk's bloated where it's still called Satiated, but it does have a slight speed penalty
 - #1858: Assuming the game supports creating temporary regions of non-poisonous gas clouds: broken smoky potions make most of the surrounding terrain will be transformed into non-poisonous gas clouds.
+  - This idea describes actually changing the terrain, but it should instead make a big temporary cloud.
 - #2892: To nerf the strategy of dropping the Amulet to cast spells, but not to the point of UnNetHack's teleporting it anywhere on the level, it teleports randomly within a fixed radius every time it's dropped. (Possibly on the Astral Plane it always teleports away from the nearest high altar, so you can't use it to jump ahead.)
 - #2938: Eating royal jelly while polymorphed into a killer bee turns you into a queen bee.
 - #3277: Projectiles of any sort that pass over a web space may stop there and drop on the space, getting "caught in the web".
@@ -1136,3 +1165,74 @@ These should probably wait for the Ranger quest overhaul... which is slated for
 - **[Blocked by system that tracks monsters encountered]** #3072: With polymorph control, you can only polymorph into creatures that you have seen before in the game. You can still opt to not choose something to turn into, which could still give you a random form.
 - **[Blocked by timing out monsters]** #2833: Artifact figurine, the gimmick of which is that it will always turn into a pet if not cursed, and the monster it turns into will fight anything without fear and maybe also has some extra buffs. When it dies, it reverts to the figurine, which immediately has its artifact cooldown set and can't be applied again before the cooldown ends. (SAVEBREAK)
   - The inspiration for this idea was the Guenhwyvar panther figurine from the Legend of Drizzt, so possibly this artifact could just be named Guenhwyvar and be a figurine of a panther, which already exists in NetHack.
+- add wand of charging, because adding more non-blessed-only charging could be a good thing.
+- Disallow zapping wands when your hands are cursed welded.
+- dnh beast mastery system and pet awareness based on it (https://nethackwiki.com/wiki/Pet_(dNetHack)#Beast_mastery)
+- #4230: 2% of the time after getting the "Blecch! Rotten food!" message as a Tourist, you get one of the following YAFMs: <more>
+- #4288: Allow for gas clouds of different types (confusion gas, sleep gas, hallucination gas, etc) by passing an additional argument to create\_gas\_cloud. <more>
+- #4352: Vampires will not enter a temple that has a priest in residence.
+- #4441: If you underpay a foocubus (which includes not having any money in the first place), their chance of getting a severe headache is increased. This could even be implemented as a sliding scale where they are more likely to get a headache the more you underpay them by.
+  - add a code comment about "in this industry, customers skimping out on you is very stressful!"
+- #4497: Standing on a magic trap's space causes your magic energy to regenerate faster than normal; not incredibly so as if you had the energy regeneration extrinsic, but a noticeable boost. Q&E
+- #4511: On the vibrating square level, there is a small (perhaps 5% or 1%) chance that a death drop will produce one or a few candles instead of the random item it would be otherwise, meaning that even if you have used up all the other candles in the game, you don't have to resort to either wishing or grinding for the much lower odds of naturally getting candles from a death drop. Q&E
+- #4613: If alignment abuse is tracked and a relevant stat separate from alignment record, the blessed scroll of punishment should give you an indication of how badly abused your alignment is, in the form of an adjective inserted into the "You feel guilty" message. Q&E
+- #4762: A few extra roles, such as valkyrie and barbarian, should start with Basic riding skill, even though they don't start with a steed.
+- #4787: A containerless conduct, which prohibits you from applying containers in inventory and picking up containers not in inventory. <more>
+  - Give these conducts a little more time to cook in TNNT, but they seem OK at the moment
+- #4788: Zapless conduct, which bans any zapping of wands and casting of spells, or more specifically anything in which you use the 'z' or 'Z' command and don't immediately decline to select a wand or spell. Cursed wands exploding, selecting a directional or spell to zap then escaping out of the direction prompt ("The wand glows then fades" / "The magical energy is released"), or casting a forgotten spell to become confused all break the conduct. The feedback in #conduct is "You have never attempted to zap a wand or cast a spell." <more>
+- #4789: Potionless conduct, which prohibits the hero from using or breaking a potion (i.e. quaffing them, dipping things into them, throwing them; also breaking them with a force bolt). Monsters throwing potions at you or breaking potions with force bolts do not break the conduct even if you breathe the vapors, which does mean there's some possibility for abuse in putting a potion on the ground and giving a nearby intelligent monster a wand of striking, but the alternative is too strict.
+- #5197: When you formally complete your Quest, there should be some form of "minor abuse reset" that forgives some of your alignment abuse, or all of it if it's small. This basically allows you to proceed with a clean record if you only messed up one time, for example by angering a bunch of peaceful monsters.
+- #2737: Magpies, a bird that has a stealing attack; unlike monkeys, the stealing attack is limited to shiny objects (possibly based on their material) that are under a certain weight. Under that rule, rings, gems, and amulets are common targets of theirs. They probably have a rather fast speed, too. They should likely generate in small groups. <more> (SAVEBREAK: NEW MONSTER)
+- #4269: If you have telepathy, you should hear the quest leader's telepathic summons message more clearly than its current garbled state (perhaps "m..ic transporter"), and if you have extrinsic telepathy, you should hear it with perfect clarity. Q&E
+- #4433: A death ray zapped over a monster egg on the floor kills it, making it so that it will never hatch. <more>
+- #4473: Energy vortices should emit radius 0 light, so that when they are in a dark area and you have clear line of sight to them, you can see them (made of whirling energy, they are obviously visible but don't really throw light on anything else).
+- #4528: Mirrors carried openly in your inventory act as a weak source of reflection: if you have no other source of reflection, they will block an incoming ray (possibly only a death ray), at the expense of breaking and costing you 2 points of luck as breaking a mirror usually does, except if your luck is already negative it won't be penalized further. Arguably it shouldn't apply a luck penalty at all unless the player caused the ray; after all, you aren't punished for a monster zapping a wand of striking and breaking a mirror on the ground. <more>
+- #4574: The game doesn't adequately signal that sinking in lava while fire resistant will become fatal given time. There are a few possible solutions depending on how much the model of "dissolved in molten lava" is changed: <more> Q&E
+  - the "better messages" option which doesn't require changing anything
+- #4577: Intrinsic teleportitis gained from eating corpses is temporary if you don't already have it. Eating additional corpses while having the temporary intrinsic has a chance (less than 100%) of providing the intrinsic permanently. <more> Q&E
+- #4590: Healers start the game knowing the identity of the potion of sickness. Q&E
+- #4605: If you zap a cursed wand and it backfires, zapping you, the death is currently given as "zapped him/herself with a wand". This should be changed to "killed by a wand backfire" to indicate it wasn't deliberate.
+- #4607: It should be impossible to polymorph any unique monster; there are too many of them that can be trivially cheesed by turning them into something weaker.
+- #4622: Werebane confers extrinsic protection from shape changers when wielded.
+- #4633: The spell of create familiar should summon more powerful monsters when cast at higher skill; since it's a clerical spell, the monsters could be drawn from the list of minions your god is capable of summoning.
+- #4702: There should be a penalty for reading scrolls with an Intelligence score of less than 8, probably in the form of messing up the reading and getting some undesirable chaotic effect, or possibly just blowing up the scroll and dealing damage.
+  - check to see evilhack implementation
+- #4724: If you are at low HP and transformed due to lycanthropy, praying to your god should fix the lycanthropy rather than fixing the low HP, which is nearly useless since it's polyform HP. If they decide to fix multiple troubles, and your regular form is then at low HP, they should consider that as another trouble to fix.
+- #4773: Since Barbarians are thematically supposed to be wary of magic use, they should get an alignment penalty whenever they use magic. This could just be for casting spells, or it could be made harder (but more relevant since Barbarians tend to do very little spellcasting anyway) by also assessing the penalty when using obviously magic items like wands or scrolls.
+  - possibly do with Bar quest overhaul
+- #4777: There should be a role, possibly Priest for flavor, that starts out with a few candles as a light source instead of an oil lamp.
+- **[Blocked by randomized alchemy recipe system if that ever happens]** #4780: In variants that have randomized alchemy recipes (rather than fixed, as is the case in vanilla): Randomly generated potions can sometimes be "labeled", and labeled potions can be read. The label will say one of three things, albeit the text will be garbled like graffiti: <more>
+- #4783: In variants that implement object lookup: looking up an object should show that object's relative probability within its own class. <more>
+  - the simple option
+- #4802: Being sufficiently close to a shrieker when it shrieks, maybe directly adjacent or within a radius of 2, should make you temporarily deaf.
+- #4818: Ring of shooting stars (more or less a straightforward port of the ring of the same name from D&D): a chargeable ring which can be applied or invoked and then prompts for a direction. Once entered, a "shooting star" object (in the venom class?) flies in that direction, with no range limit, and explodes when it stops or hits the floor, possibly creating multiple explosions like the skilled fireball or cone of cold spell, and the ring loses a charge. <more>
+  - defaults to "platinum ring" because one doesn't currently exist
+- #4933: The Minetown Watch should grudge orc-class monsters, in order to both give them an opportunity to actually do something in some games and to hint at enmities between Minetown and orcs that in some universes led the orcs to pillage Frontier Town and take it over. They should probably not be hostile to the player when the player is an orc; it would makes for more consistent flavor if they did, but in practice this would probably make Minetown and the lower Mines inaccessible to early game orc players and would therefore be too mean.
+- #4936: Rogues should get experience points for robbing shops, probably only in methods that directly anger the shopkeepers, not by pets since that's hard to track. The experience awarded could be proportional to the zorkmid cost of the stolen goods (though this could be unbalanced if you steal 1 gem and gain many levels from it; possibly an exception for unidentified gems is warranted). Q&E
+- #4945: New monster spell that gives the player intrinsic levitation for a few dozen turns. The levitation can't be canceled (possibly unless the player drinks a blessed potion of levitation or casts levitation at Skilled or Expert to gain control over when they land). The spell possibly would not require being cast at melee range, and could occur at a distance. The intent here is to create more tactically interesting situations where the player is prevented from getting anything on the ground.
+  - but ais523 may implement this first
+- #4946: When you are polymorphed into a vampire, or when playing as a vampire in variants that implement that: Engraving on the ground in a scrawl of blood should expend nutrition proportional to the number of characters engraved, probably just 1 nutrition point per character. Q&E
+- #4953: Change the message for branchporting to something other than "You are surrounded by a shimmering sphere", which sounds more like some sort of protection spell. Q&E
+- #4954: Frost Brand instakills water elementals it hits by flash-freezing them.
+- #4958: Monsters should never read scrolls of earth in Sokoban, given the high chance of messing up the puzzle. Possibly, they could be allowed to read it after the puzzle is solved and the penalties go away. QoL, Q&E
+- #5033: Archeologists should get experience points for using their touchstone to identify gems. Q&E
+- #5048: On Halloween, ghosts should be able to generate randomly.
+- #5063: Temples should always be lit up.
+- #5082: Don't have an open 2x2 space in the Gnome King's Wine Cellar where all the gems and luckstone are stored. Leave the gems where they are, but embedded in solid rock. Possibly, there should be an engraving or two on the ground saying something like "we have almost reached the mother lode", to compensate for the lack of an obvious reason to mine into that area when magic mapping will not show anything. Also, guarantee a pick-axe on the level, possibly only if no dwarf generated there with a digging tool. <more>
+- #5087: If you totally destroy a container by forcing it with a blunt weapon, and one or more potions shatter as a result, they should cause vapor effects around the chest's area (which will always affect you, of course). <more>
+- #5128: Remove or greatly reduce the chance of monsters to get a wand of teleportation, on the basis that the vast majority of the zaps that monsters are given with these wands end up in the player's hands, allowing them to bring a pile of them to the Astral Plane and use them to make that level significantly easier. If they do not generate in monster inventories, a full game might see about 3 or 4 wands appear on average.
+- #5129: Remove scrolls and potions from dragons' starting inventory, because they are incapable of using them and it's odd that they get offensive and defensive items they can't use.
+- #5147: Consider adding role spell lists like in D&D, in which your role dictates which specific spells you can learn. If you would successfully read a spellbook whose spell isn't on your role's list, you get told "[Your role] isn't allowed/able to learn this spell", similar to the message for twoweaponing. This could be extended to races and alignments, but extending it to genders would probably be too silly. <more>
+- #5152: The damage bonus for using a blessed weapon against undead should increase for Priests, proportionally to their experience level. To make the change more visible, there should be messages for getting a higher than normal amount of blessing damage.
+  - could save for Priest quest redesign, idea: keep d4 + (xl/2); when damage is higher than 4, you get the special message
+- #5172: Werecreatures should not step onto object piles that contain silver objects. Q&E
+- #5178: If you get crowned while having held to pacifist conduct, and you would ordinarily get a weapon gift, your god should instead give you a figurine of a strong monster based on your alignment. Sample monsters might be an archon if you're lawful or a master mind flayer if you're chaotic.
+  - ... but not if you're petless!
+- #5180: In variants that implement monster lookup, there should be a "Grows into:" field for monsters that can grow up into something else.
+- #5189: Geckos and spiders should be capable of clinging to ceilings, since they can do this in real life. Spiders, in particular, should prefer a strategy of spinning a web and waiting on the nearby ceiling (possibly hiding on the ceiling, though that probably isn't reasonable for giant spiders) rather than roaming around.
+- #5194: If a gremlin steals an intrinsic that is one of the intrinsics monsters can have, they should gain that intrinsic.
+- #5201: A zombie killed with a blessed weapon should have a lower chance of reviving.
+- #5206: Shopkeepers give discounts (perhaps treating you as if you had a higher Charisma than normal, to avoid the issue of selling items for less than they would buy them for) on Black Friday. Q&E
+- #149: When trying to descend stairs while stunned, and possibly confused with some probability, you should fall down the stairs.
+- #195: Liches should drop or be generated with fairly good magical items, like potions, scrolls, spellbooks and even wands, to incentivize not genociding them.
+  - giving them always 1 spellbook which is biased towards medium-high levels could be a good thing for this (not the only thing). rings too would be good thematic loot

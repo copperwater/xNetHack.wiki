@@ -16,6 +16,12 @@ the consolidated ideas should go off to some other list.
 - probably fold in fourk increase flint stack size (put in cav-home) (7b0f71d)
 - fourk also places a lot of random rock piles around, which is not a great idea. consider producing flint, or whatever the ideal sling ammo is, from more sources (rock moles drop flint stones, as they have them in their stomach to break things down, and perhaps monster digging can generate some flint along with the rocks)
 - fourk make flint stones d6/d8 (d8283e9)
+- #5109: Cavemen should have "intrinsic cave awareness" - meaning that they "just know" the layout of the floor they're on. This could be implemented a couple ways: auto-mapping the rooms on the level but not the corridors when you get within a certain distance; giving you a sort of persistent, limited clairvoyance which maps any walls within a certain radius of you (but not any floors, corridors, or other terrain) every turn, or being able to see walls in line of sight at any distance - but not the floor between you and the wall, if it's dark.
+- #5113: Buff Cavemen by making them especially good at taming monsters, possibly giving them an exclusive mechanism to tame animals without a scroll or spell, in reference to how early humans domesticated many animal species. <more>
+- #5119: Cavemen should be able to tame baluchitheria, and possibly other "ancient" q-class monsters, by throwing food at them like how it currently works with domestic animals.
+  - intriguing since it adds a dimension to otherwise bland monsters
+- #5111: Cavemen could be buffed in the early game by starting with a dog or large dog instead of a little dog. Or, to make the buff significantly stronger, they could start with a pet mastodon.
+  - mastodon is highly tempting to try out
 
 ### Sacrifice gifts
 - evilhack book gifts (8b0ebb7)
@@ -28,13 +34,18 @@ the consolidated ideas should go off to some other list.
 
 ### Quest redesign / role differentiation
 - fourk quest stocking (06911f7, e91af58)
-- wait on / fold into quest redesigns (note: this covers Arc, Bar, Kni, Sam)
-- also: fourk add some shuriken to the Monk quest
+  - wait on / fold into quest redesigns (note: this covers Arc, Bar, Kni, Sam)
 - Guarantee a bunch of flint, also regular rocks, scattered around Cav home.
 - #2839: Allow quest monster generation to be specified more precisely than having a fixed set of probabilities for two specific monsters and two monster classes (e.g. the Wizard quest has a certain distribution of vampire bats, B, xorns, W, and random monsters; it is not possible to change this distribution without changing it for every quest).
   - This would be better done by taking Un's level-specific monstergen implementation and then customizing them as necessary for quests.
 - #2137: New "hedge" terrain <span class="nhsym clr-brightgreen">#</span>. It blocks movement but not line of sight (like iron bars), can be chopped down with an axe, and has a chance of blocking ranged weapon attacks passing through it. Possibly it can be jumped over. (Not a requirement if quest redesign ends up not needing this at all.)
 - #2776: Level that contains a structure with a lot of gargoyle statues. Some of the statues are statue traps. (This should go into some redesigned quest but no candidate is chosen currently.)
+
+#### Priest quest redesign
+- #4810: Redesign the locate level of the Priest quest by removing the single temple and huge wall of undead and instead doing it as smaller copies: a complex of buildings with graveyards blocking the entrance of each, and randomizing the temple. To prevent the player easily finding out with telepathy where the correct temple is, either scatter some more hostile priests of Moloch in the other buildings, or add other peaceful priests of Moloch who are not tending altars, just milling around in their buildings.
+
+#### Samurai quest redesign
+- #4349: Bisecting a monster with the Tsurugi of Muramasa should have a chance of scaring nearby hostile monsters into fleeing.
 
 ### Buffing lance
 - fourk knights won't break lance when jousting under certain conditions (good alignment?) in order to incentivize doing it earlier
@@ -114,10 +125,11 @@ the consolidated ideas should go off to some other list.
   - This one is unlikely, due to other regeneration changes being more likely.
 
 ### New shop types
-- The main decision to be made here is how much probability the new shop types should steal from existing shops (if
+- The main decision to be made here is how much probability the new shop types should steal from existing shops.
 - fourk new shop types music, gift, rare goods (c56cf30)
 - unnethack add canned food shop (1cdf4, 8fc675)
   - there is no Town level in xnethack and one isn't planned, but perhaps a Minetown variant or two could have one. also perhaps they could rarely sell tinning kits and tin openers.
+  - Shopkeepers should use a list of French names as a reference to canned food being invented by a Frenchman
 
 ### New spells
 - #1592: Additional priest spells: raise undead, floor to lava, ball lightning (not a ray and thus not reflectable), summon elemental.
@@ -135,6 +147,7 @@ the consolidated ideas should go off to some other list.
 - quantum mechanic: speed, rarely
 - ???: blindness (candidates aren't good. ravens?)
 - do identical pre-eating taint check: if dipped corpse is tainted, turns into sickness
+- #5061: There should be some way to use the corpse of a disenchanter which had in life stolen some enchantment points from gear to "recycle" the magic. Possibly a ritual that recharges or reenchants items, or simply dipping it in a potion to turn it into a potion of gain energy.
 
 ### Trap scaling
 - in particular, falling rock traps dumping multiple rocks farther down in the dungeon. when that happens, should probably reset rock trap damage from arbitrary 2d6 to "standard ROCK dmg" like comment says,

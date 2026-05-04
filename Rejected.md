@@ -207,4 +207,9 @@
     levels
 - #1496: Give Sunsword an invoke effect that creates permanent light in a radius like the wand of light. "PRAISE THE SUN" optional.
   - Vanilla has added an invoke effect of a blinding beam to Sunsword, and that is probably a little more useful than this would be
-
+- #4231: Hallucinatory alternative to the typical you're-about-to-die messages: "You hear the fat lady warming up."
+- #4299: Throwing "attack" potions (sleep, paralysis, blindness, etc) should either always hit the target, or hit the floor at the target's feet (causing vapor effects) if it fails the to-hit roll.
+  - As far as I can tell, it already works like this; the issue is that monsters don't suffer vapor effects.
+- #4428: An artifact, likely named "The Fast [something]", which grants very fast speed, but also prevents you from eating because fast also means to refrain from eating.
+  - this could be a minor artifact but remember it was a a YASI originally.
+  - it would be very easy to get around the restriction; just drop it.
