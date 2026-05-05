@@ -7,11 +7,12 @@ Why use text files instead of a GitHub project or other kanban board or project
 management system? Mainly because there are thousands of items in the
 "tentatively committed" bin, and that's probably overwhelming. The GitHub wiki
 feature also allows the wiki files to be edited offline as their own separate
-repository, so it works well.
+repository, so it works well. If you happen to know a project management system
+that does work well given those constraints, though, feel free to let me know.
 
 ## High-level roadmap
 
-No large scale effort is planned for xNetHack 9.0, which will complete the Monk
+No large scale effort is planned for xNetHack 10.0, which will complete the Monk
 quest overhaul and also include changes to make the game more fun for Monks.
 
 Currently, large-scale efforts aren't being planned beyond the next version.
@@ -29,7 +30,7 @@ Candidates that have been discussed in the past include:
   or monster casting it. [Notes for this here](./player-monster-spellcasting-merge-notes).
 - Addition of a Bard role, which will run with the idea of entering the dungeon
   with a few NPC player monsters that do the fighting for you.
-- Addition of a Druid role (though evilhack will probably get here first)
+- Addition of a Druid role (though evilhack got here first)
 
 ### Quest overhauls
 
@@ -38,9 +39,9 @@ overhauls are:
 
 - ~~Archeologist~~ (completed in xNetHack 7.0)
 - ~~Valkyrie~~ (completed in xNetHack 7.1)
-- Monk
-- Barbarian
+- ~~Monk~~ (completed in xNetHack 9.0)
 - Ranger
+- Barbarian
 - Knight
 - Priest
 - Caveman
