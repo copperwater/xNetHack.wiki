@@ -9,22 +9,100 @@ picked up into a new version than ideas near the bottom.
 
 ## Consolidation Zone
 
-### Ranger Quest Overhaul (xnh 10.0) Related
-- rangers start with all types of launchers and ammo identified
+### Ranger Quest Overhaul (xnh 10.0)
+
+#### Story Changes
+- New story direction to take: Orion is already dead, slain by Scorpius, before you even get there.
+  - Fixes a couple flavor issues: in mythology, Scorpius was created to kill Orion (so why is Orion sending YOU to kill his personal archenemy?). Makes more sense if he already died.
+- Instead of Orion, the quest leader is now his top lieutenant, Cedalion https://en.wikipedia.org/wiki/Cedalion.
+- Either he has rallied the remaining guardians, or maybe there *are* no guardians
+- In a gameplay twist, the quest artifact could be given to you by Cedalion at the start of the quest (whether or not it remains the Longbow of Diana / Longbow of Orion).
+- Scorpius didn't steal anything. He's posing no further threat. This quest is about nothing but avenging Orion (oh, and getting the Bell of course).
+- Level entry text still refers to Orion, to keep the player unknowing about it until they get there (on the other hand, Cedalion will still be the sender of the faint telepathic message)
+- Cedalion's mythology is that he and Orion journeyed to the East and met Helios to restore Orion's sight. This dovetails with the Longbow shooting light arrows.
+  - Longbow is de-powered until completing the quest.
+- Secondary goal of the Quest is to return Orion's body to the home level.
+  - Cannot be undead turned.
+- Depending on how grief-stricken Cedalion is, the regular XL and alignment barriers may be made flexible or even removed entirely. He would only bar you from going if you clearly have no chance.
+  - Will probably reject this one, it doesn't seem necessary.
+- Quest text revisions should account for the possibility of being lawful (e.g. the text that says you have been too lawful to go on the quest should be tossed)
+
+#### New Monsters
+- #1643: Satyr, a <span class="nhsym clr-brown">h</span> monster that is either chaotic or lawful (either could fit), are always male, generate with booze frequently, and chase after any nymphs nearby (who flee or teleport from them). Appear in the Ranger quest frequently. (SAVEBREAK, NEW TILE)
+  - The bit about chasing nymphs and them fleeing is not really possible under current AI rules. Defer it.
+- Giant scorpions? Regular ones aren't really that threatening by Quest time.
+
+#### Monster Generation and Distribution
+- There should be rather more scorpions on the quest in general. They get generated 14% of the time randomly, which is good but perhaps they should swap with the centaurs and generate 55% of the time.
+  - Or maybe this would be a decent time to refactor the quest monster generation system anyway. (See YANI #???)
+  - There can be more centaurs early in the quest and then after the locate level they give way to veritable hordes of scorpions (maybe even increase the spawn rate?)
+
+#### Longbow of Diana buffs and other changes
+
+This list is currently unsorted and some ideas may be rejected.
+
+- #2933: Invoking the Longbow of Diana gives you light arrows. These are a special object, weightless, created with the same enchantment as the Longbow, but attempting to enchant them further will fail (maybe making the enchanted arrows evaporate). If they leave your inventory for any reason, they will vanish. As a weapon, they are very powerful (to the point of probably instakilling most weaker monsters they hit). To prevent the player stockpiling them, the invoke effect will only top up the amount of them in your inventory to 5. When a light arrow strikes a target or falls to the ground (and vanishes in the process), it permanently lights up the surrounding area. (SAVEBREAK, NEW TILE)
+- "recall ammo" idea, which is sitting as a spell idea in limbo, but the aspect of it about the Longbow recalling ammo upon invoke is not a bad idea
+- #3274: All arrows created by the Longbow of Diana come pre-identified so you can readily see their enchantment. (assuming Longbow isn't changed to something else)
+- dnh longbow of diana gives +1 multishot or +2 if ranger
+- #5102: The Longbow of Diana should create arrows on-the-fly as a passive effect when it is fired, rather than creating a stock of +0 arrows as an invoke ability. The arrows could be ordinary arrows with an enchantment equal to the Longbow's, but it's probably more interesting to clone arrows from your quiver (assuming the thing you have quivered is suitable to be fired from a bow), as this lets you keep multishot bonuses from using same-race ammo or use silver arrows and preserves the incentive to have well-enchanted ammo. Cloned arrows should always be destroyed when they hit the ground, so you can't use it to create hundreds of highly-enchanted arrows. <more>
+- #4015: Make the Longbow of Diana able to change shape between the different types of launchers (bow, crossbow, sling), either by invoking it or simply by applying it. This allows Rangers to play with whatever type of ranged combat style they prefer, and allows gnomish Rangers to use a crossbow without being coerced into switching to bow later.
+- #4950: The Longbow of Diana should put a floor on the amount of multishot arrows fired from it, so you always get a good multishot. The floor should maybe even just be set to the maximum possible multishot you can achieve.
+
+#### Home Level Changes
+
+- Modify the existing Khor level to have a path of destruction cut through the forest, with the downstair in that path at the map edge, in the center of the top or bottom.
+- Also, there should be a peaceful large dog named Sirius generated near the leader (the real deal, not the puppy you start with).
+  - Unless Sirius should be roaming around somewhere on a filler level or imprisoned on the locate level?
+    - This may be worth inspecting the "locate a person on the locate level" code.
+
+#### Upper Filler Level Changes
+
+- Still mostly random forest. Should not use a cavern fill but a random trees generation..
+- Upstair in the center of the top or bottom.
+- Downstair need not be at the edge of the map, but should be in an appropriately "cavey" location with rock around it rather than trees. Possibly put a rock formation in 1 of the 4 corners and let level flipping randomize it.
+- Live scorpion eggs scattered around, which will hatch as you explore the level.
+- "I have worked with jonadab on an algorithm to generate realistic Ranger filler levels, and it is currently pretty good. It does not generate strictly separate trees and floor like the current cavern fill; instead it generates a fairly dense but still navigable forest with some pools and rivers, and also a wideish guaranteed tree-free path between the stairs (which is not usually obvious that it is the correct path). Upstairs would naturally be placed at the right edge, and downstairs at the left. Some boulders should also probably be scattered here and there."
+  - is this algorithm still around somewhere?
+
+#### Locate Level Changes
+
+- Upstair into a fixed (or random?) room.
+- The cave should keep its dodecahedral 20-room shape, but the actual room shapes can vary rather than it being so geometric.
+- 2 random caverns should have open air to represent the bottomless pits.
+- #4271: Make hunting the wumpus into an actual step in the progression of the Ranger quest, rather than just having a level inspired by it.
+- As a special mechanic (and to make the wumpus actually threatening), it is able to instakill you with its normal melee attack on this level only. Could also have boosted HP.
+- The Wumpus must be slain in order to progress beyond its level (even if the justification is as flimsy as "It isn't safe to proceed while the threat of the Wumpus remains"; this should apply only on the downstairs).
+- The cave itself will still be plain unwalled rock.
+- It could even be a full-level map with only a small region of open area by the exit.
+- Terrain between the rooms should probably be corridors instead of the ROOM squares it is now.
+- The wumpus is not generated in any particular room; it might be in any, except for the starting room.
+
+#### Lower Filler Changes
+
+- Mostly the same forest filler as the upper levels, but the level is now dark.
+- Some random cloud terrain to represent increasing fog. Possibly in globs rather than random squares.
+- More live scorpion eggs scattered around.
+
+#### Goal Changes
+
+- Scorpius' Cavern is, of course, discarded. He's not constructing a subterranean complex like the quest text says. He doesn't need a throne. He's a /scorpion/.
+- He has just retreated here to the deepest, darkest part of the forest. Thus, this is a dark, even foggier forest level like the fillers, with no water (or else a lot of non-random water that you have to cross, like a wide river with stepping stones).
+- That's not to say that there shouldn't be some signs of fortification: in particular, iron bars should be generated here and there between trees for centaurs to use as arrow-slits, and there should be rather more boulders generated here than in the rest of the forest.
+- Scorpius himself sits in a small glade near the left edge of the level, with his entourage of scorpions and centaurs.
+- Scorpius probably needs to be buffed. Should be at least extremely fast.
+- Scorpius being a scorpion, really shouldn't speak. His maledictions and other associated bits of text should be turned into angry hisses and whatever other sounds a giant scorpion would make.
+- Add a one-way grudge between domestic dogs of any growth stage and Scorpius, so you can get Sirius to kill Scorpius.
+
+
+### Other Ranger Changes (10.0)
+
 - Rangers can ride without a saddle but this treats it as if they were a skill level lower. Unskilled is still treated as unskilled.
   - They also train riding much more slowly if riding without a saddle.
-- #1643: Satyr, a <span class="nhsym clr-brown">h</span> monster that is either chaotic or lawful (either could fit), are always male, generate with booze frequently, and chase after any nymphs nearby (who flee or teleport from them). Appear in the Ranger quest frequently. (SAVEBREAK, NEW TILE)
-  - The bit about chasing nymphs and them fleeing is not really possible under current AI rules.
-- #4389: Rangers break wands on their knee rather than raising it high over their head, because that's what they're used to doing with firewood.
-- #2880: Rangers get an alignment penalty for destroying (cutting down, burning, etc) trees.
 - #2220: Rangers get an alignment bonus for catching a hostile monster in a player-set bear trap.
-- #2536: Allow human Rangers to play as lawful. (Note: this will involve changing the Quest text a bit so that it doesn't refer to lawful as the enemy.)
-- #2565: Rangers have a special bonus towards searching for pits.
-- #2256: Rangers have a significantly better chance than other roles at untrapping beartraps (perhaps even just 100%).
 - #4501: Rangers have a lower chance of triggering a trap they created themselves, since they are supposed to be pretty experienced in laying traps for creatures and not triggering them.
   - this was specifically a suggestion for xnh enhancement to making traps usable for Ran
 - #4710: Gently discourage Rangers from heavily using daggers by limiting them to Basic skill in dagger.
-- #4271: Make hunting the wumpus into an actual step in the progression of the Ranger quest, rather than just having a level inspired by it. For instance, the wumpus that appears in the quest is much more powerful and can kill the player in one hit, and must be slain in order to progress beyond its level (even if the justification is as flimsy as "It isn't safe to proceed while the threat of the Wumpus remains").
 
 ### Themed Rooms Checklist
 
@@ -134,19 +212,6 @@ ARTIFACT by default.
 - #4804: Add an artifact spear of Odin that grants flying when wielded, and replaces Mjollnir as the first sacrifice gift for Valkyries. This is intended to give them a reason to use their starting spear and reduce the inevitability of Excalibur, while being flavorful towards both Odin with the spear, and towards Valkyries with their mythological power of flight.
   - "Spear of the Sky"? "Spear of Tyr"? (odin is not a sky god, tyr is)
 - #5001: Artifact piece of armor (the exact slot is unspecified) which, when worn, ensures you have at minimum 10 points of AC. So for instance, if the artifact's base type grants 1 AC, and it's +0 and you wear only it, your AC is 0. If you put on 9 AC more worth of armor, your AC will still be 0. But if you subsequently put on 1 additional AC worth of armor so you have 11 total points, your AC will become -1 and the artifact will have no further effect. <more> (SAVEBREAK: NEW ARTIFACT)
-
-### Longbow of Diana buffs
-
-These should probably wait for the Ranger quest overhaul... which is slated for
-10.0. The time has come!
-
-- #2933: Invoking the Longbow of Diana gives you light arrows. These are a special object, weightless, created with the same enchantment as the Longbow, but attempting to enchant them further will fail (maybe making the enchanted arrows evaporate). If they leave your inventory for any reason, they will vanish. As a weapon, they are very powerful (to the point of probably instakilling most weaker monsters they hit). To prevent the player stockpiling them, the invoke effect will only top up the amount of them in your inventory to 5. When a light arrow strikes a target or falls to the ground (and vanishes in the process), it permanently lights up the surrounding area. (SAVEBREAK, NEW TILE)
-- "recall ammo" idea, which is sitting as a spell idea in limbo, but the aspect of it about the Longbow recalling ammo upon invoke is not a bad idea
-- #3274: All arrows created by the Longbow of Diana come pre-identified so you can readily see their enchantment. (assuming Longbow isn't changed to something else)
-- dnh longbow of diana gives +1 multishot or +2 if ranger
-- #5102: The Longbow of Diana should create arrows on-the-fly as a passive effect when it is fired, rather than creating a stock of +0 arrows as an invoke ability. The arrows could be ordinary arrows with an enchantment equal to the Longbow's, but it's probably more interesting to clone arrows from your quiver (assuming the thing you have quivered is suitable to be fired from a bow), as this lets you keep multishot bonuses from using same-race ammo or use silver arrows and preserves the incentive to have well-enchanted ammo. Cloned arrows should always be destroyed when they hit the ground, so you can't use it to create hundreds of highly-enchanted arrows. <more>
-- #4015: Make the Longbow of Diana able to change shape between the different types of launchers (bow, crossbow, sling), either by invoking it or simply by applying it. This allows Rangers to play with whatever type of ranged combat style they prefer, and allows gnomish Rangers to use a crossbow without being coerced into switching to bow later.
-- #4950: The Longbow of Diana should put a floor on the amount of multishot arrows fired from it, so you always get a good multishot. The floor should maybe even just be set to the maximum possible multishot you can achieve.
 
 ### Monster AI Enhancements
 

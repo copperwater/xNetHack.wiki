@@ -213,3 +213,5 @@
 - #4428: An artifact, likely named "The Fast [something]", which grants very fast speed, but also prevents you from eating because fast also means to refrain from eating.
   - this could be a minor artifact but remember it was a a YASI originally.
   - it would be very easy to get around the restriction; just drop it.
+- #4389: Rangers break wands on their knee rather than raising it high over their head, because that's what they're used to doing with firewood.
+  - there is no body_part() for "knee" and I don't consider it worth adding one
